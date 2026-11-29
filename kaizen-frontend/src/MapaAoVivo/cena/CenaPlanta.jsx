@@ -76,7 +76,16 @@ export default function CenaPlanta({ motor, snap, selecao, seguirId, onSeleciona
     if (c.camera.zoom < zoomMinimo) c.zoomTo(zoomMinimo, true);
   };
 
+  // giro automático (telão / apresentação): radianos por segundo
+  const giro = useRef(0);
+  useFrame((_, dt) => {
+    if (giro.current && controles.current) controles.current.rotate(giro.current * dt, 0, false);
+  });
+
   useImperativeHandle(ref, () => ({
+    orbitar(velocidade = 0.12) {
+      giro.current = velocidade;
+    },
     visaoGeral: () => enquadrar(true),
     voarPara: voar,
     zoom(passo) {

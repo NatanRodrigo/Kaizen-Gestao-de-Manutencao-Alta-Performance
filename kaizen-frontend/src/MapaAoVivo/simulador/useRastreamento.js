@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { registrar } from "../../Cerebro/registro";
-import { MAQUINA_POR_ID } from "../dados/planta";
+import { MAQUINAS, MAQUINA_POR_ID } from "../dados/planta";
 import { TECNICOS } from "../dados/tecnicos";
 import { criarMotor } from "./motorSimulacao";
 
@@ -34,7 +34,11 @@ function notificar() {
 
 export function iniciarSimulacao() {
   if (motor) return motor;
-  motor = criarMotor({ aoEvento: (e) => queueMicrotask(() => paraRegistro(e)) });
+  // ?demo=apresentacao abre o cenário de demonstração
+  const cenario = new URLSearchParams(window.location.search).get("demo") === "apresentacao" ? "apresentacao" : "padrao";
+  motor = criarMotor({ cenario, aoEvento: (e) => queueMicrotask(() => paraRegistro(e)) });
+  // em desenvolvimento, o console (e os roteiros de gravação) podem comandar a simulação
+  if (import.meta.env.DEV) window.__kaizen = { ...(window.__kaizen ?? {}), motor, registrar, maquinas: MAQUINAS };
   snapAtual = motor.instantaneo();
   let anterior = performance.now();
   let acumulado = 0;

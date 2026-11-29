@@ -84,7 +84,7 @@ const mesmoAndar = (a, b) => Math.abs((a.andar ?? 0) - (b.andar ?? 0)) < 0.01;
 // para escolher quem está "mais perto": trocar de andar pesa como 25 m de caminhada
 const distanciaDespacho = (a, b) => distanciaPlana(a, b) + Math.abs((a.andar ?? 0) - (b.andar ?? 0)) * 25;
 
-export function criarMotor({ semente = 7, agora = Date.now(), aoEvento } = {}) {
+export function criarMotor({ semente = 7, agora = Date.now(), aoEvento, cenario = "padrao" } = {}) {
   const rnd = mulberry32(semente);
   const entre = (a, b) => a + rnd() * (b - a);
   const escolher = (lista) => lista[Math.floor(rnd() * lista.length)];
@@ -376,7 +376,59 @@ export function criarMotor({ semente = 7, agora = Date.now(), aoEvento } = {}) {
     });
   }
 
-  cenarioInicial();
+  // Cenário de demonstração: equipe espalhada, João livre na oficina e nenhuma OS nova
+  // sorteada por 40 min, para uma apresentação seguir um roteiro previsível.
+  function cenarioApresentacao() {
+    const agoraSim = estado.relogio;
+    const acharMaquina = (tag) => MAQUINAS.find((m) => m.tag === tag) ?? MAQUINAS[0];
+    const noLocal = (tecnico, os, minutos, emExecucao) => {
+      const maquina = MAQUINA_POR_ID[os.maquinaId];
+      Object.assign(tecnico, {
+        x: maquina.atendimento.x,
+        z: maquina.atendimento.z,
+        andar: maquina.andar,
+        ultimoAndar: maquina.andar,
+        situacao: emExecucao ? "EXECUCAO" : "NO_LOCAL",
+        osId: os.id,
+        chegadaEm: agoraSim - minutos * MIN,
+      });
+      os.tecnicoId = tecnico.id;
+      os.tempos.DESLOCAMENTO = tecnico.chegadaEm - 6 * MIN;
+      os.tempos.NO_LOCAL = tecnico.chegadaEm;
+      os.etapa = emExecucao ? "EXECUCAO" : "NO_LOCAL";
+      if (emExecucao) {
+        os.tempos.EXECUCAO = tecnico.chegadaEm + 3 * MIN;
+        os.fimPrevistoEm = agoraSim + 60 * MIN;
+      } else {
+        os.inicioExecucaoEm = agoraSim + 30 * MIN;
+      }
+      virarParaMaquina(tecnico, os);
+    };
+    const [, ana, carlos, marcos, beatriz, rafael] = estado.tecnicos;
+    noLocal(marcos, criarOs({ maquina: acharMaquina("EL-104"), tipo: "LUBRIFICACAO", especialidade: "LUB", aberturaEm: agoraSim - 25 * MIN }), 12, true);
+    noLocal(ana, criarOs({ maquina: acharMaquina("RD-203"), tipo: "PREVENTIVA", especialidade: "ELE", aberturaEm: agoraSim - 40 * MIN }), 20, true);
+    noLocal(carlos, criarOs({ maquina: acharMaquina("ENS-102"), tipo: "CORRETIVA", especialidade: "MEC", aberturaEm: agoraSim - 30 * MIN, descricao: "Bico da ensacadeira travando" }), 15, true);
+    noLocal(beatriz, criarOs({ maquina: acharMaquina("CAL-01"), tipo: "PREDITIVA", especialidade: "PRED", aberturaEm: agoraSim - 15 * MIN }), 4, false);
+    atribuir(criarOs({ maquina: acharMaquina("AR-1"), tipo: "CORRETIVA", especialidade: "ELE", aberturaEm: agoraSim - 3 * MIN, descricao: "Compressor desarmando por sobrecorrente" }), rafael, { silencioso: true });
+    estado.proximaOsEm = agoraSim + 40 * MIN;
+  }
+
+  if (cenario === "apresentacao") cenarioApresentacao();
+  else cenarioInicial();
+
+  // Abre uma corretiva numa máquina pela TAG (demonstrações e, no futuro, botão de emergência).
+  // tecnicoId: já envia para esse técnico; senão o despacho normal escolhe o mais perto.
+  function abrirCorretiva(tag, { descricao, especialidade = "MEC", tecnicoId, duracaoMin } = {}) {
+    const maquina = MAQUINAS.find((m) => m.tag === tag);
+    if (!maquina) return null;
+    const os = criarOs({ maquina, tipo: "CORRETIVA", especialidade, descricao });
+    if (duracaoMin) os.duracao = duracaoMin * MIN;
+    os.despachoEm = estado.relogio;
+    registrar("alerta", `Corretiva aberta: ${nomeComTag(maquina)}`, { osId: os.id });
+    const tecnico = tecnicoId ? estado.tecnicos.find((t) => t.id === tecnicoId) : null;
+    if (tecnico && (tecnico.situacao === "DISPONIVEL" || tecnico.situacao === "RETORNANDO")) atribuir(os, tecnico);
+    return os;
+  }
 
   // ---------------------------------------------------------------------------
   // Passo da simulação
@@ -484,6 +536,7 @@ export function criarMotor({ semente = 7, agora = Date.now(), aoEvento } = {}) {
   return {
     estado,
     passo,
+    abrirCorretiva,
     instantaneo,
     tecnicoPorId,
     ordemPorId,

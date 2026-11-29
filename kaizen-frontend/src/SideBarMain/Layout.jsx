@@ -21,8 +21,8 @@ export default function Layout() {
   }, [pathname]);
   return (
     <div className="flex h-screen w-full overflow-hidden bg-fundo">
-      {/* A Sidebar fica fixa do lado esquerdo */}
-      <Sidebar />
+      {/* A Sidebar fica fixa do lado esquerdo (some no modo TV: ?tv=1) */}
+      {new URLSearchParams(window.location.search).get("tv") !== "1" && <Sidebar />}
 
       {/* O conteúdo dinâmico (Outlet) fica rolando solto do lado direito */}
       <main className={telaCheia ? "relative flex-1 overflow-hidden" : "flex-1 overflow-y-auto p-8"}>

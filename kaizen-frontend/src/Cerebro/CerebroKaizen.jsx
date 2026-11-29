@@ -101,6 +101,11 @@ export default function CerebroKaizen() {
   const [selecionado, setSelecionado] = useState(null);
   const [filtro, setFiltro] = useState(null);
   const eventos = useRegistro();
+  const tv = new URLSearchParams(window.location.search).get("tv") === "1";
+
+  useEffect(() => {
+    if (import.meta.env.DEV) window.__kaizen = { ...(window.__kaizen ?? {}), cerebro: { camera: camera.current, grafo } };
+  }, [grafo]);
 
   // eventos novos viram sinais
   useEffect(() => assinar((e) => e && grafo.aplicarEvento(e)), [grafo]);
@@ -385,7 +390,7 @@ export default function CerebroKaizen() {
       />
 
       {/* título e legenda */}
-      <div className="pointer-events-none absolute left-5 top-5">
+      <div className={`pointer-events-none absolute left-5 top-5 ${tv ? "hidden" : ""}`}>
         <div className="flex items-center gap-2 text-white">
           <CpuChipIcon className="h-5 w-5 text-marca-400" />
           <h1 className="text-lg font-semibold tracking-tight">Cérebro Kaizen</h1>
@@ -414,14 +419,14 @@ export default function CerebroKaizen() {
       <button
         type="button"
         onClick={() => (camera.current = { x: 0, y: 0, zoom: 0.8 })}
-        className="absolute bottom-5 left-5 flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/10"
+        className={`absolute bottom-5 left-5 items-center gap-1.5 ${tv ? "hidden" : "flex"} rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/10`}
       >
         <ArrowsPointingInIcon className="h-4 w-4" />
         Centralizar
       </button>
 
       {/* registro */}
-      <aside className="flex h-full w-[360px] shrink-0 flex-col border-l border-white/10 bg-[#0e1628]">
+      <aside className={`h-full w-[360px] shrink-0 flex-col border-l border-white/10 bg-[#0e1628] ${tv ? "hidden" : "flex"}`}>
         <div className="border-b border-white/10 p-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-white">Registro neural</h2>

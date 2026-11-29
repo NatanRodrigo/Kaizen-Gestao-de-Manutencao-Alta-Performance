@@ -63,6 +63,19 @@ export default function MapaAoVivo() {
     if (acao === "visaoGeral") cena.visaoGeral();
   }, []);
 
+  // em desenvolvimento, roteiros de gravação comandam câmera, seleção e andar
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    window.__kaizen = {
+      ...(window.__kaizen ?? {}),
+      cena: () => cenaRef.current,
+      selecionar: onSelecionar,
+      mudarModo,
+      seguir: setSeguirId,
+      velocidade: setVelocidade,
+    };
+  }, [onSelecionar, mudarModo, setVelocidade]);
+
   useEffect(() => {
     const tecla = (e) => {
       if (e.key === "Escape") {
@@ -82,8 +95,13 @@ export default function MapaAoVivo() {
       : tecnico?.osId
         ? MAQUINA_POR_ID[snap.ordens.find((o) => o.id === tecnico.osId)?.maquinaId]
         : null;
+  // técnico sem OS em andamento: mostra a última que ele concluiu (o stepper termina em "Concluído")
+  const ultimaDoTecnico = (id) =>
+    snap.ordens
+      .filter((o) => o.tecnicoId === id && o.etapa === "CONCLUIDA")
+      .sort((a, b) => b.tempos.CONCLUIDA - a.tempos.CONCLUIDA)[0] ?? null;
   const os = tecnico
-    ? (snap.ordens.find((o) => o.id === tecnico.osId) ?? null)
+    ? (snap.ordens.find((o) => o.id === tecnico.osId) ?? ultimaDoTecnico(tecnico.id))
     : maquina
       ? ([...snap.ordens].reverse().find((o) => o.maquinaId === maquina.id && o.etapa !== "CONCLUIDA") ?? null)
       : null;
@@ -92,6 +110,9 @@ export default function MapaAoVivo() {
   const concluidasHoje = maquina
     ? snap.ordens.filter((o) => o.maquinaId === maquina.id && o.etapa === "CONCLUIDA" && o.tempos.CONCLUIDA >= hoje).length
     : 0;
+
+  // ?tv=1 mostra só a planta (telão, apresentação)
+  const tv = new URLSearchParams(window.location.search).get("tv") === "1";
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-fundo">
@@ -118,6 +139,8 @@ export default function MapaAoVivo() {
         </Suspense>
       </Canvas>
 
+      {!tv && (
+        <>
       <BarraTopo snap={snap} onSelecionar={onSelecionar} onVelocidade={setVelocidade} onPausa={alternarPausa} />
       <CardsKpi indicadores={snap.indicadores} />
       <SeletorAndar snap={snap} modo={modo} onModo={mudarModo} />
@@ -144,6 +167,8 @@ export default function MapaAoVivo() {
       <p className="pointer-events-none absolute bottom-[284px] right-5 z-10 hidden text-[11px] text-slate-400 xl:block">
         Arrastar: mover · Botão direito: girar · Roda: zoom
       </p>
+        </>
+      )}
     </div>
   );
 }
