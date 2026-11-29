@@ -1,0 +1,2263 @@
+[
+  {
+    "id": 5,
+    "tag": "PRF-01A",
+    "nome": "PENEIRA ROTATIVA",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-PR1A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "peneira"
+  },
+  {
+    "id": 2,
+    "tag": "EL-1",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-EL01",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 90
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 7,
+    "tag": "TC-5",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-TC05",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 14,
+    "tag": "VD-1",
+    "nome": "VÁLVULA DIRECIONAL",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-VD01",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "valvula"
+  },
+  {
+    "id": 6,
+    "tag": "PRF-01B",
+    "nome": "PENEIRA ROTATIVA",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-PR1B",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "peneira"
+  },
+  {
+    "id": 4,
+    "tag": "EL-3",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "RECEBIMENTO 1",
+    "localInstalacao": "1000-1118-10-05-EL03",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 60
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 34,
+    "tag": "MPL1",
+    "nome": "MÁQUINA DE PRÉ-LIMPEZA",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-MPL1",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 365
+      },
+      {
+        "plano": "PRED",
+        "dias": 365
+      }
+    ],
+    "tipo": "peneira"
+  },
+  {
+    "id": 33,
+    "tag": "PDC",
+    "nome": "PLATAFORMA DESCARGA DE CEREAIS",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-340A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 365
+      },
+      {
+        "plano": "PRED",
+        "dias": 365
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 45,
+    "tag": "VD-21",
+    "nome": "VÁLVULA DIRECIONAL",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-VD21",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "valvula"
+  },
+  {
+    "id": 35,
+    "tag": "RT-1A",
+    "nome": "ROSCA TRANSPORTADORA DA TULIA",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-RT02",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 365
+      },
+      {
+        "plano": "PRED",
+        "dias": 365
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 36,
+    "tag": "RT-1B",
+    "nome": "ROSCA TRANSPORTADORA DA TULIA",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-RT1B",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 37,
+    "tag": "TC-3",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "PRÉ-LIMPEZA",
+    "localInstalacao": "1000-1118-10-07-TC03",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 49,
+    "tag": "EL-10",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-EL10",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 50,
+    "tag": "TC-39",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-TC39",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 51,
+    "tag": "TC-40",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-TC40",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 365
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 52,
+    "tag": "TC-41",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-TC41",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 365
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 53,
+    "tag": "TC-42",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-TC42",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 54,
+    "tag": "TC-43",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "ABASTECIMENTO",
+    "localInstalacao": "1000-1118-10-11-TC43",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 58,
+    "tag": "EL04",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-15-EL04",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 60
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 64,
+    "tag": "EXR-101",
+    "nome": "EXAUSTOR EXR-101",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-1E-EXR1",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "exaustor"
+  },
+  {
+    "id": 60,
+    "tag": "RV-01",
+    "nome": "ROSCA DE REVERSO",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-15-RV01",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 60
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 61,
+    "tag": "VD-25",
+    "nome": "VÁLVULA DIRECIONAL",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-15-VD25",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "valvula"
+  },
+  {
+    "id": 59,
+    "tag": "EL05",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-15-EL05",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 60
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 65,
+    "tag": "EXR-102",
+    "nome": "EXAUSTOR EXR-102",
+    "setor": "ARMAZENAMENTO",
+    "localInstalacao": "1000-1118-10-1E-EXR2",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "exaustor"
+  },
+  {
+    "id": 81,
+    "tag": "ELC",
+    "nome": "ELEVADOR DE CARGA",
+    "setor": "TORRE RUMINANTES",
+    "localInstalacao": "1000-1118-10-30-001A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 96,
+    "tag": "RD-101",
+    "nome": "ROSCA DOSADORA",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1A-R101",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 130,
+    "tag": "EL-104",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1B-EL04",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 90
+      },
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 133,
+    "tag": "PMV-101A",
+    "nome": "PRÉ-MISTURADOR VERTICAL",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1C-1000",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturadorVertical"
+  },
+  {
+    "id": 134,
+    "tag": "AMM-101",
+    "nome": "ALIMENTAÇÃO DO MOINHO",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1C-101A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "moinho"
+  },
+  {
+    "id": 140,
+    "tag": "MHP-101",
+    "nome": "MISTURADOR HORIZONTAL",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1D-1000",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturador"
+  },
+  {
+    "id": 128,
+    "tag": "TC-107",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1A-T107",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 82,
+    "tag": "VD-102",
+    "nome": "VÁLVULA DIRECIONAL VD-102",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1A-V102",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "valvula"
+  },
+  {
+    "id": 97,
+    "tag": "RD-102",
+    "nome": "ROSCA DOSADORA",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1A-R102",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 98,
+    "tag": "RD-103",
+    "nome": "ROSCA DOSADORA",
+    "setor": "RUMINANTES - DOSAGEM",
+    "localInstalacao": "1000-1118-11-1A-R103",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 155,
+    "tag": "EL107",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-10-1E-E107",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 158,
+    "tag": "CND-101",
+    "nome": "CONDICIONADOR",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-101C",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturador"
+  },
+  {
+    "id": 160,
+    "tag": "PEL-101",
+    "nome": "PELETIZADORA",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-101P",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "peletizadora"
+  },
+  {
+    "id": 161,
+    "tag": "RCF-101",
+    "nome": "RESFRIADOR",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-101R",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "resfriador"
+  },
+  {
+    "id": 162,
+    "tag": "PF-03",
+    "nome": "PENEIRA VIBRATÓRIA DE FINOS",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-PF03",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      }
+    ],
+    "tipo": "peneira"
+  },
+  {
+    "id": 150,
+    "tag": "TC-116A",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-TC116",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 156,
+    "tag": "EL109",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-10-1E-E109",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 159,
+    "tag": "CND-102",
+    "nome": "CONDICIONADOR",
+    "setor": "RUMINANTES-PELETIZAÇÃO",
+    "localInstalacao": "1000-1118-11-1E-102C",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturador"
+  },
+  {
+    "id": 167,
+    "tag": "RD-201",
+    "nome": "ROSCA DOSADORA RD-201",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-R201",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 179,
+    "tag": "SPV-201",
+    "nome": "SILO DO PRÉ-MISTURADOR VERTICAL",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-SPV1",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "tanque"
+  },
+  {
+    "id": 180,
+    "tag": "TC-201",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-T201",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 168,
+    "tag": "RD-202",
+    "nome": "ROSCA DOSADORA RD-202",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-R202",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 169,
+    "tag": "RD-203",
+    "nome": "ROSCA DOSADORA RD-203",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-R203",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 170,
+    "tag": "RD-204",
+    "nome": "ROSCA DOSADORA RD-204",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-R204",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 171,
+    "tag": "RD-205",
+    "nome": "ROSCA DOSADORA RD-205",
+    "setor": "PREMIX DOSAGEM",
+    "localInstalacao": "1000-1118-11-2A-R205",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 182,
+    "tag": "RD-213",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R213",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 183,
+    "tag": "RD-214",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R214",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 184,
+    "tag": "RD-215",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R215",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 185,
+    "tag": "RD-216",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R216",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 186,
+    "tag": "RD-217",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R217",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 187,
+    "tag": "RD-218",
+    "nome": "ROSCA DOSADORA",
+    "setor": "PREMIX DOSAGEM ESPECIAL",
+    "localInstalacao": "1000-1118-11-2A-R218",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 188,
+    "tag": "PMV-201A",
+    "nome": "PRÉ-MISTURADOR VERTICAL",
+    "setor": "PREMIX MOAGEM",
+    "localInstalacao": "1000-1118-11-2C-2000",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturadorVertical"
+  },
+  {
+    "id": 189,
+    "tag": "MM-201",
+    "nome": "MOINHO PARA RUMINANTES",
+    "setor": "PREMIX MOAGEM",
+    "localInstalacao": "1000-1118-11-2C-201M",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "moinho"
+  },
+  {
+    "id": 190,
+    "tag": "RDM-201",
+    "nome": "TRANSPORTADOR HELICOIDAL",
+    "setor": "PREMIX MOAGEM",
+    "localInstalacao": "1000-1118-11-2C-201T",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 191,
+    "tag": "MHP-201",
+    "nome": "MISTURADOR HORIZONTAL",
+    "setor": "PREMIX - MISTURA",
+    "localInstalacao": "1000-1118-11-2D-1000",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturador"
+  },
+  {
+    "id": 192,
+    "tag": "EL-203",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "PREMIX - MISTURA",
+    "localInstalacao": "1000-1118-11-2D-EL03",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 193,
+    "tag": "EL-301",
+    "nome": "ELEVADOR DE CANECAS",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3A-EL01",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 194,
+    "tag": "RD-301",
+    "nome": "ROSCA DOSADORA",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3A-R301",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 200,
+    "tag": "AGT-301",
+    "nome": "AGITADOR",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3B-A301",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturadorVertical"
+  },
+  {
+    "id": 201,
+    "tag": "MEL-301",
+    "nome": "MISTURADOR DE MELAÇO",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3B-M301",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturador"
+  },
+  {
+    "id": 203,
+    "tag": "TC-301",
+    "nome": "TRANSPORTADOR DE CORRENTE",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3D-TC01",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 195,
+    "tag": "RD-302",
+    "nome": "ROSCA DOSADORA",
+    "setor": "MULTIPARTÍCULAS-DOSAGEM",
+    "localInstalacao": "1000-1118-11-3A-R302",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "dosadora"
+  },
+  {
+    "id": 204,
+    "tag": "PMV-401A",
+    "nome": "PRÉ-MISTURADOR VERTICAL",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-4A-1000",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "misturadorVertical"
+  },
+  {
+    "id": 205,
+    "tag": "AMM-401",
+    "nome": "ALIMENTAÇÃO DO MOINHO",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-4A-401A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "moinho"
+  },
+  {
+    "id": 208,
+    "tag": "EL-401",
+    "nome": "ELEVADOR DE CANECAS EL-401",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-4A-EL01",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "elevador"
+  },
+  {
+    "id": 207,
+    "tag": "RDM-401",
+    "nome": "TRANSPORTADOR HELICOIDAL",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-4A-101T",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 211,
+    "tag": "VD-207",
+    "nome": "VÁLVULA DIRECIONAL",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-2A-V207",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "valvula"
+  },
+  {
+    "id": 206,
+    "tag": "MM-401",
+    "nome": "MOINHO PARA RUMINANTES",
+    "setor": "INGREDIENTES INDIVIDUAIS",
+    "localInstalacao": "1000-1118-11-4A-101M",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "moinho"
+  },
+  {
+    "id": 219,
+    "tag": "ENS-101",
+    "nome": "ENSACADEIRA DE ENVASE",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-01-005A",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 60
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 220,
+    "tag": "ESR-101",
+    "nome": "ESTEIRA DE RAMPA",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-01-007A",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 365
+      },
+      {
+        "plano": "PRED",
+        "dias": 365
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 222,
+    "tag": "MQC-101",
+    "nome": "MÁQUINA DE COSTURA",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-01-010B",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 365
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 365
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 223,
+    "tag": "ENS-102",
+    "nome": "ENSACADEIRA DE ENVASE",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-02-005B",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 226,
+    "tag": "MQC-102",
+    "nome": "MÁQUINA DE COSTURA",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-02-010C",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 227,
+    "tag": "ENS-103",
+    "nome": "ENSACADEIRA DE ENVASE",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-03-005C",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 230,
+    "tag": "MQC-103",
+    "nome": "MÁQUINA DE COSTURA",
+    "setor": "ENVASE ENSACADO",
+    "localInstalacao": "1000-1118-12-03-990B",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "ensacadeira"
+  },
+  {
+    "id": 243,
+    "tag": "REXPGR01",
+    "nome": "ROBÔ DE CARREGAMENTO",
+    "setor": "ENVASE GRANEL",
+    "localInstalacao": "1000-1118-12-07-100A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "robo"
+  },
+  {
+    "id": 244,
+    "tag": "CAL-01",
+    "nome": "CALDEIRA A CAVACO",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-001A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      },
+      {
+        "plano": "LUBR",
+        "dias": 90
+      },
+      {
+        "plano": "PRED",
+        "dias": 180
+      }
+    ],
+    "tipo": "caldeira"
+  },
+  {
+    "id": 248,
+    "tag": "TDF-01",
+    "nome": "TANQUE DESCARGA DE FUNDO",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-203A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "TERC",
+        "dias": 180
+      }
+    ],
+    "tipo": "tanque"
+  },
+  {
+    "id": 249,
+    "tag": "BAC-01",
+    "nome": "BOMBA DE ÁGUA DA CAIXA BA-02",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-301A",
+    "criticidade": "A",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 180
+      }
+    ],
+    "tipo": "bomba"
+  },
+  {
+    "id": 251,
+    "tag": "EXP-01",
+    "nome": "EXAUSTOR PRIMÁRIO DA CALDEIRA",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-501A",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "exaustor"
+  },
+  {
+    "id": 256,
+    "tag": "PS-01",
+    "nome": "PENEIRA SEPARADORA",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-509A",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "peneira"
+  },
+  {
+    "id": 254,
+    "tag": "SAC-01",
+    "nome": "SISTEMA DE ABASTECIMENTO DE CAVACO",
+    "setor": "GERAÇÃO DE VAPOR",
+    "localInstalacao": "1000-1118-01-07-505A",
+    "criticidade": "C",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      }
+    ],
+    "tipo": "transportador"
+  },
+  {
+    "id": 258,
+    "tag": "AR-1",
+    "nome": "UNIDADE COMPRESSOR",
+    "setor": "GERAÇÃO DE AR COMPRIMIDO",
+    "localInstalacao": "1000-1118-01-11-001A",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 0
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 0
+      },
+      {
+        "plano": "LUBR",
+        "dias": 0
+      },
+      {
+        "plano": "PRED",
+        "dias": 60
+      }
+    ],
+    "tipo": "compressor"
+  },
+  {
+    "id": 260,
+    "tag": "RA-1",
+    "nome": "RESERVATÓRIO DE AR COMPRIMIDO",
+    "setor": "GERAÇÃO DE AR COMPRIMIDO",
+    "localInstalacao": "1000-1118-01-11-500A",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "INSP",
+        "dias": 0
+      }
+    ],
+    "tipo": "tanque"
+  },
+  {
+    "id": 259,
+    "tag": "AR-2",
+    "nome": "UNIDADE COMPRESSOR",
+    "setor": "GERAÇÃO DE AR COMPRIMIDO",
+    "localInstalacao": "1000-1118-01-11-001B",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 180
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 60
+      },
+      {
+        "plano": "LUBR",
+        "dias": 180
+      },
+      {
+        "plano": "PRED",
+        "dias": 0
+      }
+    ],
+    "tipo": "compressor"
+  },
+  {
+    "id": 261,
+    "tag": "B09HIDR",
+    "nome": "BOMBA DE HIDRANTE",
+    "setor": "SISTEMA COMBATE INCÊNDIO",
+    "localInstalacao": "1000-1118-01-25-001A",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-ELE",
+        "dias": 0
+      }
+    ],
+    "tipo": "bomba"
+  },
+  {
+    "id": 262,
+    "tag": "BA-01",
+    "nome": "BOMBA DE ÁGUA",
+    "setor": "SISTEMA ABASTEC DE ÁGUA",
+    "localInstalacao": "1000-1118-01-30-950B",
+    "criticidade": "B",
+    "planos": [
+      {
+        "plano": "PREV-MEC",
+        "dias": 0
+      },
+      {
+        "plano": "PREV-ELE",
+        "dias": 0
+      }
+    ],
+    "tipo": "bomba"
+  }
+]

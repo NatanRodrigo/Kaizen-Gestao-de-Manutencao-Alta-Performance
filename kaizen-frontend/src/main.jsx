@@ -7,6 +7,7 @@ import CadastroUser from "./CadastroUsuario/CadastrarUsuario.jsx";
 import Home from "./DashbordHome/Home.jsx";
 import "./index.css";
 import Login from "./login/Login.jsx";
+import RotaMapa from "./MapaAoVivo/RotaMapa.jsx";
 import GerarOrdemServico from "./OrdensDeServico/GerarOrdemServico.jsx";
 import ListaOrdensServico from "./OrdensDeServico/ListaOrdensServico.jsx";
 import OrdemServico from "./OrdensDeServico/OrdemServico.jsx";
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
         // Agora o App vai ser injetado no Outlet lá do Layout
         path: "/equipamentos",
         element: <App />,
+      },
+      {
+        path: "/mapa",
+        element: <RotaMapa />,
       },
       {
         path: "/ordenservico",

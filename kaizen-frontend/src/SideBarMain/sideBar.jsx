@@ -9,6 +9,7 @@ import {
   Cog6ToothIcon,
   CubeIcon,
   HomeIcon,
+  MapIcon,
   UsersIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/outline";
@@ -18,6 +19,7 @@ import Logo from "../assets/kaizenlogo1.png";
 // Estrutura de dados remodelada com submenus
 const navigation = [
   { name: "Início", href: "/", icon: HomeIcon },
+  { name: "Mapa ao Vivo", href: "/mapa", icon: MapIcon },
   {
     name: "Ordens de Serviço",
     href: "/ordenservico",
