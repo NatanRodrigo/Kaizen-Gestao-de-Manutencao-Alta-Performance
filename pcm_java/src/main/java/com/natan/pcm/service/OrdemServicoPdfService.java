@@ -50,10 +50,16 @@ public class OrdemServicoPdfService {
             String dataAbertura = os.getDataAbertura() != null ? os.getDataAbertura().format(formatter) : "N/A";
 
             String nomeEquipamento = "Equipamento ID não localizado";
+            String tagEquipamento = "—";
             if (os.getEquipamento() != null) {
                 nomeEquipamento = os.getEquipamento().getNome() != null ? os.getEquipamento().getNome()
                         : "Equipamento " + os.getEquipamento().getId();
+                if (os.getEquipamento().getTag() != null) {
+                    tagEquipamento = os.getEquipamento().getTag();
+                }
             }
+            String inicio = os.getDataHoraInicio() != null ? os.getDataHoraInicio().format(formatter) : "—";
+            String fim = os.getDataHoraFim() != null ? os.getDataHoraFim().format(formatter) : "—";
 
             // === CABEÇALHO ===
             Paragraph titulo = new Paragraph("KAIZEN - GESTÃO DE MANUTENÇÃO", fonteTitulo);
@@ -73,7 +79,7 @@ public class OrdemServicoPdfService {
             tableEquip.setSpacingAfter(15);
 
             tableEquip.addCell(new Phrase("Equipamento: \n" + nomeEquipamento, fontePadrao));
-            tableEquip.addCell(new Phrase("TAG/Cód: \n" + numOs, fontePadrao));
+            tableEquip.addCell(new Phrase("TAG/Cód: \n" + tagEquipamento, fontePadrao));
             tableEquip.addCell(new Phrase("Tipo: \n" + tipoManut, fontePadrao));
             document.add(tableEquip);
 
@@ -86,6 +92,8 @@ public class OrdemServicoPdfService {
 
             tableSolicitacao.addCell(new Phrase("Solicitante: \n" + nomeSolicitante, fontePadrao));
             tableSolicitacao.addCell(new Phrase("Data de Abertura: \n" + dataAbertura, fontePadrao));
+            tableSolicitacao.addCell(new Phrase("Início da execução: \n" + inicio, fontePadrao));
+            tableSolicitacao.addCell(new Phrase("Fim da execução: \n" + fim, fontePadrao));
             document.add(tableSolicitacao);
 
             Paragraph tituloDesc = new Paragraph("Descrição do Problema / Atividade:", fonteNegrito);
@@ -118,7 +126,8 @@ public class OrdemServicoPdfService {
             }
 
             // === 4. RELATÓRIO TÉCNICO ===
-            document.add(new Paragraph("3. Relatório Técnico da Atividade", fonteNegrito));
+            boolean temPecas = os.getPecasFront() != null && !os.getPecasFront().isEmpty();
+            document.add(new Paragraph((temPecas ? "4" : "3") + ". Relatório Técnico da Atividade", fonteNegrito));
             Paragraph rel = new Paragraph(relatorio, fontePadrao);
             rel.setSpacingBefore(5);
             rel.setSpacingAfter(30); // Dá um bom espaço antes das assinaturas

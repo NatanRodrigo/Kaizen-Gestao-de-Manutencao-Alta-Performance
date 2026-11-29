@@ -84,7 +84,7 @@ const mesmoAndar = (a, b) => Math.abs((a.andar ?? 0) - (b.andar ?? 0)) < 0.01;
 // para escolher quem está "mais perto": trocar de andar pesa como 25 m de caminhada
 const distanciaDespacho = (a, b) => distanciaPlana(a, b) + Math.abs((a.andar ?? 0) - (b.andar ?? 0)) * 25;
 
-export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
+export function criarMotor({ semente = 7, agora = Date.now(), aoEvento } = {}) {
   const rnd = mulberry32(semente);
   const entre = (a, b) => a + rnd() * (b - a);
   const escolher = (lista) => lista[Math.floor(rnd() * lista.length)];
@@ -126,7 +126,9 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
   const ordemPorId = (id) => estado.ordens.find((o) => o.id === id);
 
   function registrar(tipo, texto, extra = {}) {
-    estado.eventos.unshift({ id: estado.seqEvento++, em: estado.relogio, tipo, texto, ...extra });
+    const evento = { id: estado.seqEvento++, em: estado.relogio, tipo, texto, ...extra };
+    estado.eventos.unshift(evento);
+    aoEvento?.(evento);
     estado.eventos.length = Math.min(estado.eventos.length, 40);
   }
 

@@ -98,6 +98,27 @@ public class OrdemServicoController {
     }
 
     // ========================================================================
+    // 5.1 IMPRIMIR UMA OS QUE JÁ EXISTE (botão "Imprimir" na lista)
+    // ========================================================================
+    @GetMapping("/{id}/pdf")
+    public ResponseEntity<byte[]> imprimir(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(os -> {
+                    // garante os dados completos do equipamento para o cabeçalho do PDF
+                    if (os.getEquipamento() != null && os.getEquipamento().getId() != null) {
+                        equipRepository.findById(os.getEquipamento().getId()).ifPresent(os::setEquipamento);
+                    }
+                    byte[] pdf = pdfService.gerarPdf(os);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    String numero = os.getNumeroOs() != null ? os.getNumeroOs() : String.valueOf(os.getId());
+                    headers.setContentDispositionFormData("inline", "OS_" + numero + ".pdf");
+                    return new ResponseEntity<>(pdf, headers, HttpStatus.OK);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // ========================================================================
     // 6. CRIAR NOVA OS E GERAR PDF (Quando clica em "Salvar e Gerar PDF")
     // ========================================================================
     @PostMapping("/gerar-pdf")

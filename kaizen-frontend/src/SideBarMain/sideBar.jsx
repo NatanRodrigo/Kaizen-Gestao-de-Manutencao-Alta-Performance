@@ -7,6 +7,7 @@ import {
   ChevronRightIcon,
   ClipboardDocumentCheckIcon,
   Cog6ToothIcon,
+  CpuChipIcon,
   CubeIcon,
   HomeIcon,
   MapIcon,
@@ -20,6 +21,7 @@ import LogoKaizen, { SimboloKaizen } from "../marca/LogoKaizen";
 const navigation = [
   { name: "Início", href: "/", icon: HomeIcon },
   { name: "Mapa ao Vivo", href: "/mapa", icon: MapIcon },
+  { name: "Cérebro Kaizen", href: "/cerebro", icon: CpuChipIcon },
   {
     name: "Ordens de Serviço",
     href: "/ordenservico",

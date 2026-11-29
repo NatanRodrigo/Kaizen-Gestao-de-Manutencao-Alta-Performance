@@ -1,3 +1,4 @@
+import { registrar } from "../Cerebro/registro";
 import { useCallback, useState } from "react";
 import Cropper from "react-easy-crop";
 
@@ -125,6 +126,12 @@ export default function CadastrarUsuario() {
       });
 
       if (response.ok) {
+        registrar({
+          origem: "equipe",
+          tipo: "usuario-criado",
+          texto: `Usuário cadastrado: ${usuario.nomeCompleto} (${usuario.cargo || "sem cargo"})`,
+          entidade: { tipo: "usuario", nome: usuario.nomeCompleto },
+        });
         alert("Usuário cadastrado com sucesso!");
         setUsuario({
           nomeCompleto: "",

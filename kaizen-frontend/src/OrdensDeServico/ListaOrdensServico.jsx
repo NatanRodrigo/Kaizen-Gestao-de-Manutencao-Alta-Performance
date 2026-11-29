@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../api";
+import { registrar } from "../Cerebro/registro";
 
 // O componente recebe o "tipo" como propriedade.
 // Exemplo: <ListaOrdensServico tipo="PREVENTIVA" />
@@ -92,6 +94,12 @@ export default function ListaOrdensServico({ tipo }) {
       );
 
       if (response.ok) {
+        registrar({
+          origem: "os",
+          tipo: statusAtual === "ABERTA" ? "os-iniciada" : "os-finalizada",
+          texto: `${os.numeroOs} ${statusAtual === "ABERTA" ? "iniciada" : "finalizada"} (${os.equipamento?.tag ?? "sem TAG"})`,
+          entidade: { tipo: "equipamento", id: os.equipamento?.id, nome: os.equipamento?.tag ?? os.numeroOs },
+        });
         carregarOrdens();
       } else {
         console.error("Erro ao atualizar o status da ordem de serviço.");
@@ -197,9 +205,23 @@ export default function ListaOrdensServico({ tipo }) {
                           </button>
                         )}
 
-                        <button className="text-slate-600 hover:text-slate-900 font-bold text-xs bg-slate-100 px-3 py-1.5 rounded-lg transition-colors">
-                          Ver Detalhes
-                        </button>
+                        <a
+                          href={`${API_URL}/api/ordens-servico/${os.id}/pdf`}
+                          target="_blank"
+                          rel="noreferrer"
+                          title="Abrir o PDF da OS para imprimir"
+                          onClick={() =>
+                            registrar({
+                              origem: "os",
+                              tipo: "os-impressa",
+                              texto: `${os.numeroOs} impressa`,
+                              entidade: { tipo: "equipamento", id: os.equipamento?.id, nome: os.equipamento?.tag ?? os.numeroOs },
+                            })
+                          }
+                          className="text-slate-700 hover:text-slate-900 font-bold text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          Imprimir
+                        </a>
                       </td>
                     </tr>
                   );

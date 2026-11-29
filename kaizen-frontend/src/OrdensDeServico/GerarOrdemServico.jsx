@@ -1,3 +1,4 @@
+import { registrar } from "../Cerebro/registro";
 import { useEffect, useState } from "react";
 
 export default function GerarOrdemServico() {
@@ -170,6 +171,12 @@ export default function GerarOrdemServico() {
       });
 
       if (response.ok) {
+        registrar({
+          origem: "os",
+          tipo: "os-criada",
+          texto: `${payload.numeroOs} aberta (${payload.tipoManutencao}) em ${equipamentoSelecionado.tag || equipamentoSelecionado.nome}`,
+          entidade: { tipo: "equipamento", id: equipamentoSelecionado.id, nome: equipamentoSelecionado.tag || equipamentoSelecionado.nome },
+        });
         alert("Ordem de Serviço salva com sucesso no banco!");
       } else {
         alert("Erro ao salvar a OS. Verifique o console do Spring Boot.");
@@ -205,6 +212,12 @@ export default function GerarOrdemServico() {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         window.open(url, "_blank");
+        registrar({
+          origem: "os",
+          tipo: "os-criada",
+          texto: `${payload.numeroOs} aberta e impressa em ${equipamentoSelecionado.tag || equipamentoSelecionado.nome}`,
+          entidade: { tipo: "equipamento", id: equipamentoSelecionado.id, nome: equipamentoSelecionado.tag || equipamentoSelecionado.nome },
+        });
       } else {
         alert("Erro ao gerar o PDF no servidor Java.");
       }

@@ -1,3 +1,4 @@
+import { registrar } from "./Cerebro/registro";
 import { useEffect, useState } from "react";
 import {
   CartesianGrid,
@@ -58,6 +59,12 @@ export default function App() {
       .then((response) => response.json())
       .then((data) => {
         setEquipamentos([...equipamentos, data]);
+        registrar({
+          origem: "equipamentos",
+          tipo: "equipamento-criado",
+          texto: `Equipamento cadastrado: ${data.nome} ${data.tag ?? ""}`.trim(),
+          entidade: { tipo: "equipamento", id: data.id, nome: data.tag || data.nome },
+        });
         setLocal("");
         setLocalInstalacao("");
         setNome("");
