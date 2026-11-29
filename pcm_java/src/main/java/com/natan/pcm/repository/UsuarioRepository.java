@@ -21,13 +21,15 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     List<Usuario> findByCargoIgnoreCase(String cargo);
 
     // 2. A QUERY DA COMPETIÇÃO (JPQL Avançado para o Placar de Líderes)
+    // Conta as OS concluídas por técnico (userLow) e soma os minutos de execução.
+    // "(fim - inicio) by minute" é HQL padrão do Hibernate 6+ (funciona no PostgreSQL).
     @Query("SELECT new com.natan.pcm.dto.UsuarioDesempenhoDTO(" +
             "u.id, u.nomeCompleto, u.cargo, u.fotoUrl, " +
             "COUNT(os.id), " +
-            "SUM(FUNCTION('TIMESTAMPDIFF', MINUTE, os.dataHoraInicio, os.dataHoraFim))) " +
+            "SUM((os.dataHoraFim - os.dataHoraInicio) by minute)) " +
             "FROM Usuario u " +
-            "LEFT JOIN OrdemServico os ON os.usuarioExecutor.id = u.id AND os.dataHoraFim IS NOT NULL " +
-            "GROUP BY u.id " +
+            "LEFT JOIN OrdemServico os ON os.userLow = u AND os.dataHoraFim IS NOT NULL " +
+            "GROUP BY u.id, u.nomeCompleto, u.cargo, u.fotoUrl " +
             "ORDER BY COUNT(os.id) DESC")
     List<UsuarioDesempenhoDTO> buscarPlacarLideres();
 }

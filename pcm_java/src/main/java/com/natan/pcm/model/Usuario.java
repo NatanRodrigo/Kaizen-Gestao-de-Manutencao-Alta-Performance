@@ -1,5 +1,7 @@
 package com.natan.pcm.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,8 @@ public class Usuario {
     @Column(name = "email_empresarial", unique = true)
     private String emailEmpresarial;
 
+    // A senha só entra (cadastro); nunca é devolvida nas respostas da API
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "senha", nullable = false)
     private String senha;
 
@@ -68,12 +72,13 @@ public class Usuario {
         this.nomeLogin = nomeLogin;
     }
 
-    // Email empressarial
-    public String getEmailEmpressarial() {
+    // Email empresarial (o nome do getter/setter precisa bater com o campo
+    // "emailEmpresarial" que o React envia, senão o email não é salvo)
+    public String getEmailEmpresarial() {
         return emailEmpresarial;
     }
 
-    public void setEmailEmpressarial(String emailEmpresarial) {
+    public void setEmailEmpresarial(String emailEmpresarial) {
         this.emailEmpresarial = emailEmpresarial;
     }
 
