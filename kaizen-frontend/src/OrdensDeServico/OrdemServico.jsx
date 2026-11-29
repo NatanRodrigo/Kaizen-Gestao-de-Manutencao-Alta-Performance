@@ -10,7 +10,7 @@ function OrdensDeServico() {
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
         {/* Titulo */}
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
             Painel Ordens de Serviço
           </h1>
           <p className="text-sm text-slate-500 mt-1 font-medium">
@@ -39,7 +39,7 @@ function OrdensDeServico() {
             </div>
             <input
               type="text"
-              className="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm placeholder:text-slate-400"
+              className="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-marca-500 focus:ring-4 focus:ring-marca-500/10 transition-all shadow-sm placeholder:text-slate-400"
               placeholder="Buscar por n° ou tag..."
             />
           </div>
@@ -48,14 +48,14 @@ function OrdensDeServico() {
           <div className="w-full sm:w-auto">
             <input
               type="date"
-              className="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm"
+              className="w-full bg-white border border-slate-200 text-slate-700 text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-marca-500 focus:ring-4 focus:ring-marca-500/10 transition-all shadow-sm"
             />
           </div>
 
           {/* Botão Principal */}
           <button
             onClick={() => navigate("/gerarordemservico")}
-            className="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold py-2.5 px-5 rounded-xl shadow-sm hover:shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 flex-shrink-0"
+            className="w-full sm:w-auto bg-marca-600 hover:bg-marca-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 flex-shrink-0"
           >
             <svg
               width="18"
@@ -78,10 +78,10 @@ function OrdensDeServico() {
       {/* ================= MEIO: FILTROS E GRÁFICO ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 w-full items-start">
         {/* Menu Lateral de Filtros (Estilo Navegação Premium) */}
-        <div className="lg:col-span-1 flex flex-col bg-white shadow-sm border border-slate-100 rounded-2xl w-full p-2">
+        <div className="lg:col-span-1 flex flex-col bg-white shadow-sm border border-slate-100 rounded-xl w-full p-2">
           <nav className="flex flex-col gap-1 text-sm font-medium text-slate-600">
             {/* Ativo */}
-            <button className="flex items-center justify-between w-full p-3 rounded-xl bg-blue-50 text-blue-700 transition-colors">
+            <button className="flex items-center justify-between w-full p-3 rounded-xl bg-marca-50 text-marca-700 transition-colors">
               <div className="flex items-center gap-3">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ function OrdensDeServico() {
                 </svg>
                 Todas as OS
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-100/50 text-blue-700 text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-marca-100/50 text-marca-700 text-xs font-bold">
                 15
               </span>
             </button>
@@ -198,7 +198,7 @@ function OrdensDeServico() {
         </div>
 
         {/* Gráfico */}
-        <div className="lg:col-span-3 bg-white p-6 shadow-sm border border-slate-100 rounded-2xl w-full">
+        <div className="lg:col-span-3 bg-white p-6 shadow-sm border border-slate-100 rounded-xl w-full">
           <h2 className="text-lg font-bold text-slate-800 mb-6">
             Relatório Manutenção Mensal
           </h2>
@@ -209,7 +209,7 @@ function OrdensDeServico() {
       </div>
 
       {/* ================= TABELA DE ORDENS DE SERVIÇO ================= */}
-      <div className="bg-white shadow-sm border border-slate-100 rounded-2xl w-full overflow-hidden">
+      <div className="bg-white shadow-sm border border-slate-100 rounded-xl w-full overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse whitespace-nowrap">
             {/* Cabeçalho */}
@@ -260,7 +260,7 @@ function OrdensDeServico() {
                 {/* Coluna 1: OS, Tag e Técnico */}
                 <td className="py-4 px-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-marca-50 text-marca-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="20"
@@ -365,7 +365,7 @@ function OrdensDeServico() {
 
                 {/* Coluna 6: Ações */}
                 <td className="py-4 px-6 text-center">
-                  <button className="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors focus:outline-none">
+                  <button className="p-2 rounded-lg text-slate-400 hover:text-marca-600 hover:bg-marca-50 transition-colors focus:outline-none">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="w-5 h-5"
@@ -435,7 +435,7 @@ function OrdensDeServico() {
               <a
                 href="#"
                 aria-current="page"
-                className="z-10 flex items-center justify-center px-3 h-8 leading-tight text-blue-600 border border-blue-300 bg-blue-50 hover:bg-blue-100 transition-colors font-bold"
+                className="z-10 flex items-center justify-center px-3 h-8 leading-tight text-marca-600 border border-marca-300 bg-marca-50 hover:bg-marca-100 transition-colors font-bold"
               >
                 3
               </a>

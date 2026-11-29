@@ -1,6 +1,7 @@
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
+import { ESPACAMENTO_ANDARES, visivelNoModo } from "../dados/planta";
 import { primeiroNomeESobrenome } from "../dados/tecnicos";
 import { SITUACAO_TECNICO } from "../formatos";
 import { MAT } from "./materiais";
@@ -18,7 +19,7 @@ function Membro({ refGrupo, x, y, tam, material }) {
   );
 }
 
-export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado, onSelecionar }) {
+export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado, onSelecionar, modo }) {
   const grupo = useRef();
   const corpo = useRef();
   const pernaE = useRef();
@@ -31,7 +32,8 @@ export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado,
   useFrame(({ clock }, dt) => {
     const t = motor.estado.tecnicos[indice];
     if (!grupo.current || !t) return;
-    grupo.current.position.set(t.x, 0, t.z);
+    grupo.current.position.set(t.x, t.andar * ESPACAMENTO_ANDARES, t.z);
+    grupo.current.visible = visivelNoModo(modo, t.andar);
     // gira suavemente para o rumo
     const atual = corpo.current.rotation.y;
     let delta = t.rumo - atual;
@@ -60,7 +62,9 @@ export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado,
   const situacao = SITUACAO_TECNICO[info.situacao];
   const detalhe = maquinaAlvo
     ? maquinaAlvo.tag
-    : info.situacao === "RETORNANDO"
+    : info.emEscada
+      ? "Na escada"
+      : info.situacao === "RETORNANDO"
       ? "Retornando à oficina"
       : "Na oficina";
 
@@ -70,6 +74,7 @@ export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado,
         ref={corpo}
         scale={ESCALA}
         onClick={(e) => {
+          if (!visivelNoModo(modo, motor.estado.tecnicos[indice].andar)) return;
           e.stopPropagation();
           onSelecionar({ tipo: "tecnico", id: info.id });
         }}
@@ -118,13 +123,13 @@ export default function Tecnico({ motor, indice, info, maquinaAlvo, selecionado,
       )}
 
       {/* quem está parado na oficina só mostra etiqueta quando selecionado (evita etiquetas empilhadas) */}
-      {(info.situacao !== "DISPONIVEL" || selecionado) && (
+      {visivelNoModo(modo, info.andar) && (info.situacao !== "DISPONIVEL" || selecionado) && (
       <Html position={[0, 5.1, 0]} center zIndexRange={[20, 10]}>
         <button
           type="button"
           onClick={() => onSelecionar({ tipo: "tecnico", id: info.id })}
-          className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-white/95 px-2.5 py-1 text-[12px] shadow-md transition ${
-            selecionado ? "border-blue-500 ring-2 ring-blue-200" : "border-slate-200 hover:border-blue-300"
+          className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-white px-2.5 py-1 text-[12px] shadow-sm transition ${
+            selecionado ? "border-marca-500 ring-2 ring-marca-100" : "border-slate-200 hover:border-marca-300"
           }`}
         >
           <span className="h-2 w-2 rounded-full" style={{ background: situacao.cor }} />

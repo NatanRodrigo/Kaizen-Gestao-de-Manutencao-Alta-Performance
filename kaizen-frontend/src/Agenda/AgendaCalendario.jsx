@@ -184,7 +184,7 @@ export default function AgendaCalendario() {
   const getCorEvento = (tipo) => {
     switch (tipo) {
       case "preventiva":
-        return "bg-blue-600 text-white hover:bg-blue-700";
+        return "bg-marca-600 text-white hover:bg-marca-700";
       case "urgente":
         return "bg-red-600 text-white hover:bg-red-700";
       case "concluida":
@@ -198,7 +198,7 @@ export default function AgendaCalendario() {
   const getStatusTextCor = (tipo) => {
     switch (tipo) {
       case "preventiva":
-        return "text-blue-600";
+        return "text-marca-600";
       case "urgente":
         return "text-red-600";
       case "concluida":
@@ -212,7 +212,7 @@ export default function AgendaCalendario() {
     <div className="p-6 md:p-8 bg-slate-50 min-h-screen flex flex-col gap-6 w-full relative">
       {/* Cabeçalho */}
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
           Calendário de Manutenções
         </h1>
         <p className="text-sm text-slate-500 mt-1 font-medium">
@@ -221,7 +221,7 @@ export default function AgendaCalendario() {
       </div>
 
       {/* Container do Calendário */}
-      <div className="bg-white shadow-sm border border-slate-200 rounded-2xl w-full p-6">
+      <div className="bg-white shadow-sm border border-slate-200 rounded-xl w-full p-6">
         {/* Controles do Mês */}
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-xl font-bold text-slate-800">
@@ -291,10 +291,10 @@ export default function AgendaCalendario() {
                 return (
                   <div
                     key={`dia-${item.dia}`}
-                    className={`min-h-[120px] rounded-xl border p-2 flex flex-col transition-all ${item.hoje ? "border-blue-400 bg-blue-50/30 shadow-sm ring-1 ring-blue-400" : "border-slate-100"}`}
+                    className={`min-h-[120px] rounded-xl border p-2 flex flex-col transition-all ${item.hoje ? "border-marca-400 bg-marca-50/30 shadow-sm ring-1 ring-marca-400" : "border-slate-100"}`}
                   >
                     <span
-                      className={`text-sm font-bold mb-2 ml-1 ${item.hoje ? "text-blue-600" : "text-slate-700"}`}
+                      className={`text-sm font-bold mb-2 ml-1 ${item.hoje ? "text-marca-600" : "text-slate-700"}`}
                     >
                       {item.dia}
                     </span>
@@ -337,10 +337,10 @@ export default function AgendaCalendario() {
           ></div>
 
           {/* Caixa do Modal */}
-          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col animate-fade-in-up">
+          <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col animate-fade-in-up">
             {/* Header do Modal */}
             <div className="flex justify-between items-center p-6 border-b border-slate-100 bg-white">
-              <h2 className="text-xl font-extrabold text-slate-800 tracking-tight">
+              <h2 className="text-xl font-semibold text-slate-800 tracking-tight">
                 {eventoSelecionado.titulo}
               </h2>
               <button
@@ -470,7 +470,7 @@ export default function AgendaCalendario() {
 
               {/* Coluna Direita: Detalhes da Manutenção */}
               <div className="md:col-span-3 pt-2">
-                <h3 className="text-base font-extrabold text-slate-800 mb-3">
+                <h3 className="text-base font-semibold text-slate-800 mb-3">
                   Detalhes do Serviço
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -482,7 +482,7 @@ export default function AgendaCalendario() {
             {/* Footer do Modal (Botões de Ação) */}
             <div className="flex justify-between items-center p-6 border-t border-slate-100 bg-slate-50">
               <div className="flex gap-3">
-                <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                <button className="bg-marca-600 hover:bg-marca-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="w-4 h-4"

@@ -10,7 +10,7 @@ export const SITUACAO_TECNICO = {
 
 export const TIPO_OS = {
   CORRETIVA: { rotulo: "Corretiva", cor: "#ef4444", classe: "bg-red-100 text-red-700" },
-  PREVENTIVA: { rotulo: "Preventiva", cor: "#2563eb", classe: "bg-blue-100 text-blue-700" },
+  PREVENTIVA: { rotulo: "Preventiva", cor: "#1D4ED8", classe: "bg-marca-100 text-marca-700" },
   LUBRIFICACAO: { rotulo: "Lubrificação", cor: "#f59e0b", classe: "bg-amber-100 text-amber-700" },
   PREDITIVA: { rotulo: "Preditiva", cor: "#8b5cf6", classe: "bg-violet-100 text-violet-700" },
 };

@@ -33,7 +33,7 @@ export default function DashboardPainel() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full mt-6">
       {/* ================= PAINEL 1: GRÁFICO DE PREVISÃO (Ocupa 2 colunas) ================= */}
-      <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col h-96">
+      <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col h-96">
         <div className="flex justify-between items-start mb-6">
           <div>
             <h2 className="text-lg font-bold text-slate-800">
@@ -43,7 +43,7 @@ export default function DashboardPainel() {
               Análise preditiva baseada no histórico de telemetria
             </p>
           </div>
-          <select className="bg-slate-50 border border-slate-200 text-slate-600 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500">
+          <select className="bg-slate-50 border border-slate-200 text-slate-600 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-marca-500">
             <option>Últimos 30 dias</option>
             <option>Última semana</option>
           </select>
@@ -58,8 +58,8 @@ export default function DashboardPainel() {
             >
               <defs>
                 <linearGradient id="colorRisco" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#1D4ED8" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#1D4ED8" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorFalhas" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#1e293b" stopOpacity={0.1} />
@@ -91,7 +91,7 @@ export default function DashboardPainel() {
               <Area
                 type="monotone"
                 dataKey="risco"
-                stroke="#f97316"
+                stroke="#1D4ED8"
                 strokeWidth={2}
                 fillOpacity={1}
                 fill="url(#colorRisco)"
@@ -103,7 +103,7 @@ export default function DashboardPainel() {
         {/* Legenda */}
         <div className="flex items-center gap-6 mt-4 text-sm font-medium text-slate-600">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-1 bg-orange-500 rounded-full"></div> Risco
+            <div className="w-3 h-1 bg-marca-600 rounded-full"></div> Risco
             Preditivo
           </div>
           <div className="flex items-center gap-2">
@@ -114,9 +114,9 @@ export default function DashboardPainel() {
       </div>
 
       {/* ================= PAINEL 2: AGENDA AUTOMÁTICA (Ocupa 1 coluna) ================= */}
-      <div className="lg:col-span-1 bg-orange-50/50 rounded-2xl shadow-sm border border-orange-100 p-6 flex flex-col h-96 overflow-y-auto">
+      <div className="lg:col-span-1 bg-marca-50/50 rounded-xl shadow-sm border border-marca-100 p-6 flex flex-col h-96 overflow-y-auto">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20">
+          <div className="w-10 h-10 rounded-xl bg-marca-600 text-white flex items-center justify-center shadow-md">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-5 h-5"
@@ -137,7 +137,7 @@ export default function DashboardPainel() {
             <h2 className="text-md font-bold text-slate-800 leading-tight">
               Agenda Automática
             </h2>
-            <p className="text-xs font-semibold text-orange-600">
+            <p className="text-xs font-semibold text-marca-700">
               Kaizen Engine Ativo
             </p>
           </div>
@@ -167,7 +167,7 @@ export default function DashboardPainel() {
             Torno CNC Principal - Baseado em vibração anômala
           </p>
           <div className="flex gap-2">
-            <button className="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
+            <button className="flex-1 bg-marca-600 hover:bg-marca-700 text-white text-xs font-bold py-2 rounded-lg transition-colors">
               Aprovar OS
             </button>
             <button className="w-8 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg transition-colors">
@@ -213,7 +213,7 @@ export default function DashboardPainel() {
             Ponte Rolante A - Atingiu limite de horas
           </p>
           <div className="flex gap-2">
-            <button className="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-lg transition-colors">
+            <button className="flex-1 bg-marca-600 hover:bg-marca-700 text-white text-xs font-bold py-2 rounded-lg transition-colors">
               Aprovar OS
             </button>
             <button className="w-8 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg transition-colors">
@@ -235,14 +235,14 @@ export default function DashboardPainel() {
       </div>
 
       {/* ================= PAINEL 3: ATIVOS CRÍTICOS (Ocupa 2 colunas) ================= */}
-      <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col">
+      <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-lg font-bold text-slate-800">
             Ativos em Monitoramento Crítico
           </h2>
           <a
             href="#"
-            className="text-sm font-semibold text-orange-500 hover:text-orange-600"
+            className="text-sm font-semibold text-marca-600 hover:text-marca-700"
           >
             Ver Todos
           </a>
@@ -252,7 +252,7 @@ export default function DashboardPainel() {
           {/* Ativo 1 */}
           <div className="flex items-center justify-between p-2">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-marca-50 text-marca-600 flex items-center justify-center">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-5 h-5"
@@ -293,7 +293,7 @@ export default function DashboardPainel() {
                   <span className="text-xs font-bold text-red-500">85%</span>
                 </div>
               </div>
-              <button className="text-xs font-bold text-orange-500 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-lg transition-colors">
+              <button className="text-xs font-bold text-marca-600 bg-marca-50 hover:bg-marca-100 px-3 py-1.5 rounded-lg transition-colors">
                 Agendar IA
               </button>
             </div>
@@ -305,7 +305,7 @@ export default function DashboardPainel() {
           {/* Ativo 2 */}
           <div className="flex items-center justify-between p-2">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-marca-50 text-marca-500 flex items-center justify-center">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-5 h-5"
@@ -355,7 +355,7 @@ export default function DashboardPainel() {
       </div>
 
       {/* ================= PAINEL 4: STATUS DO PLANO (Ocupa 1 coluna) ================= */}
-      <div className="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col items-center justify-center relative">
+      <div className="lg:col-span-1 bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col items-center justify-center relative">
         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest absolute top-6 left-6">
           Status do Plano Mensal
         </h3>
@@ -382,7 +382,7 @@ export default function DashboardPainel() {
               cy="50"
               r={raio}
               fill="transparent"
-              stroke="#f97316"
+              stroke="#1D4ED8"
               strokeWidth="12"
               strokeDasharray={circunferencia}
               strokeDashoffset={offsetRosca}
@@ -393,7 +393,7 @@ export default function DashboardPainel() {
 
           {/* Texto Central */}
           <div className="absolute flex flex-col items-center justify-center">
-            <span className="text-3xl font-black text-slate-800">
+            <span className="text-3xl font-bold text-slate-800">
               {porcentagemConcluida}%
             </span>
             <span className="text-[10px] text-slate-400 uppercase font-bold">
@@ -405,7 +405,7 @@ export default function DashboardPainel() {
         {/* Legenda do Donut */}
         <div className="flex gap-4 mt-6 text-xs font-semibold text-slate-500">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-orange-500"></span> Feito
+            <span className="w-2 h-2 rounded-full bg-marca-600"></span> Feito
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-slate-800"></span> Pendente

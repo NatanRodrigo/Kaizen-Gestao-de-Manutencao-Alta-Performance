@@ -15,6 +15,11 @@ import Layout from "./SideBarMain/Layout.jsx";
 ("");
 
 const router = createBrowserRouter([
+  // Tela de entrada fica fora do layout com menu
+  {
+    path: "/login",
+    element: <Login />,
+  },
   {
     path: "/",
     element: <Layout />, // O Layout abraça todo mundo
@@ -56,10 +61,6 @@ const router = createBrowserRouter([
       {
         path: "/cadastrouser",
         element: <CadastroUser />,
-      },
-      {
-        path: "/login",
-        element: <Login />,
       },
     ],
   },

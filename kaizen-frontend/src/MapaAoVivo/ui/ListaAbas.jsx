@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MAQUINA_POR_ID } from "../dados/planta";
+import { MAQUINA_POR_ID, nomeAndar } from "../dados/planta";
 import { ETAPA_OS, SITUACAO_TECNICO, TIPO_OS, nomeMaquina } from "../formatos";
 import { Avatar, Cartao, Selo } from "./Comuns";
 
@@ -20,7 +20,7 @@ export default function ListaAbas({ snap, selecao, onSelecionar }) {
   ];
 
   const item = (ativo) =>
-    `flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition ${ativo ? "bg-blue-50" : "hover:bg-slate-50"}`;
+    `flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition ${ativo ? "bg-marca-50" : "hover:bg-slate-50"}`;
 
   return (
     <Cartao className="absolute bottom-4 right-4 z-20 flex h-[262px] w-[350px] flex-col p-2">
@@ -54,7 +54,7 @@ export default function ListaAbas({ snap, selecao, onSelecionar }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-slate-800">{t.nome}</span>
                   <span className="block truncate text-[11px] text-slate-500">
-                    {t.cargo} · {Math.round(t.bateria)}%
+                    {t.cargo} · {t.emEscada ? "escada" : nomeAndar(t.andarAtual)} · {Math.round(t.bateria)}%
                   </span>
                 </span>
                 <Selo classe={s.classe}>{s.rotulo}</Selo>
@@ -77,7 +77,7 @@ export default function ListaAbas({ snap, selecao, onSelecionar }) {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-slate-800">{nomeMaquina(m)}</span>
                     <span className="block truncate text-[11px] text-slate-500">
-                      {m.tag} · {TIPO_OS[o.tipo].rotulo}
+                      {m.tag} · {TIPO_OS[o.tipo].rotulo} · {nomeAndar(m.andar)}
                     </span>
                   </span>
                   <Selo classe={ETAPA_OS[o.etapa].classe}>{ETAPA_OS[o.etapa].rotulo}</Selo>

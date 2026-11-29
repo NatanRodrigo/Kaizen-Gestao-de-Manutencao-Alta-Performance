@@ -8,7 +8,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const telaCheia = TELAS_CHEIAS.includes(pathname);
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-100">
+    <div className="flex h-screen w-full overflow-hidden bg-fundo">
       {/* A Sidebar fica fixa do lado esquerdo */}
       <Sidebar />
 

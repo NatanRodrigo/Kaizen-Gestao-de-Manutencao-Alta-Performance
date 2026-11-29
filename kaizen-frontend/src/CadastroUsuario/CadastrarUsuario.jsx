@@ -149,7 +149,7 @@ export default function CadastrarUsuario() {
       {/* --- JANELA MODAL DE RECORTE (Sobrepõe a tela) --- */}
       {isCropping && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
             <div className="p-4 border-b border-slate-100 flex justify-between items-center">
               <h3 className="font-bold text-slate-800">
                 Ajustar Foto de Perfil
@@ -203,7 +203,7 @@ export default function CadastrarUsuario() {
                   step={0.1}
                   aria-labelledby="Zoom"
                   onChange={(e) => setZoom(e.target.value)}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-marca-600"
                 />
               </div>
               <div className="flex gap-3 justify-end">
@@ -215,7 +215,7 @@ export default function CadastrarUsuario() {
                 </button>
                 <button
                   onClick={confirmarCorte}
-                  className="px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                  className="px-5 py-2.5 text-sm font-bold text-white bg-marca-600 hover:bg-marca-700 rounded-lg transition-colors"
                 >
                   Confirmar Corte
                 </button>
@@ -227,7 +227,7 @@ export default function CadastrarUsuario() {
       {/* ------------------------------------------------ */}
 
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
           Cadastrar Novo Usuário
         </h1>
         <p className="text-sm text-slate-500 mt-1">
@@ -237,7 +237,7 @@ export default function CadastrarUsuario() {
 
       <form
         onSubmit={handleSalvar}
-        className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6"
+        className="bg-white rounded-xl shadow-sm border border-slate-200 p-6"
       >
         {/* ÁREA DE UPLOAD DA FOTO */}
         <div className="flex flex-col items-center mb-8 pb-8 border-b border-slate-100">
@@ -294,7 +294,7 @@ export default function CadastrarUsuario() {
               value={usuario.nomeCompleto}
               onChange={handleChange}
               required
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
               placeholder="Ex: Daniel Faria Vaz"
             />
           </div>
@@ -310,7 +310,7 @@ export default function CadastrarUsuario() {
               value={usuario.nomeLogin}
               onChange={handleChange}
               required
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
               placeholder="Ex: daniel.faria"
             />
           </div>
@@ -326,7 +326,7 @@ export default function CadastrarUsuario() {
               value={usuario.senha}
               onChange={handleChange}
               required
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
               placeholder="Senha provisória"
             />
           </div>
@@ -341,7 +341,7 @@ export default function CadastrarUsuario() {
               value={usuario.cargo}
               onChange={handleChange}
               required
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
             >
               <option value="">Selecione o cargo...</option>
               <option value="Mecânico">Mecânico</option>
@@ -362,7 +362,7 @@ export default function CadastrarUsuario() {
               name="emailEmpresarial"
               value={usuario.emailEmpresarial}
               onChange={handleChange}
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
               placeholder="Ex: eletricista@teste.com"
             />
           </div>
@@ -377,7 +377,7 @@ export default function CadastrarUsuario() {
               name="gestor"
               value={usuario.gestor}
               onChange={handleChange}
-              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg border border-slate-200 focus:border-marca-500 focus:outline-none"
               placeholder="Ex: Michael Jackson"
             />
           </div>
@@ -386,7 +386,7 @@ export default function CadastrarUsuario() {
         <div className="mt-8 flex justify-end">
           <button
             type="submit"
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-lg transition-colors"
+            className="bg-marca-600 hover:bg-marca-700 text-white font-bold py-2.5 px-6 rounded-lg transition-colors"
           >
             Salvar Usuário
           </button>

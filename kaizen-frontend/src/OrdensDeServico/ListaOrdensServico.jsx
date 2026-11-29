@@ -47,7 +47,7 @@ export default function ListaOrdensServico({ tipo }) {
         );
       case "EM_ANDAMENTO":
         return (
-          <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold whitespace-nowrap">
+          <span className="px-3 py-1 bg-marca-100 text-marca-700 rounded-full text-xs font-bold whitespace-nowrap">
             Em Andamento
           </span>
         );
@@ -113,7 +113,7 @@ export default function ListaOrdensServico({ tipo }) {
     <div className="p-6 md:p-8 max-w-7xl mx-auto w-full animate-fade-in">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
             Manutenções{" "}
             {tipo
               ? tipo.charAt(0) + tipo.slice(1).toLowerCase() + "s"
@@ -125,7 +125,7 @@ export default function ListaOrdensServico({ tipo }) {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead>
@@ -182,7 +182,7 @@ export default function ListaOrdensServico({ tipo }) {
                         {statusAtual === "ABERTA" && (
                           <button
                             onClick={() => avancarStatus(os)}
-                            className="text-white font-bold text-xs bg-blue-500 hover:bg-blue-600 px-3 py-1.5 rounded-lg transition-colors"
+                            className="text-white font-bold text-xs bg-marca-500 hover:bg-marca-600 px-3 py-1.5 rounded-lg transition-colors"
                           >
                             Iniciar
                           </button>

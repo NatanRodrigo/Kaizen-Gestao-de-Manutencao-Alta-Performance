@@ -22,7 +22,7 @@ export function Selo({ classe, children, ponto }) {
 
 export function Cartao({ className = "", children }) {
   return (
-    <div className={`pointer-events-auto rounded-2xl border border-white/70 bg-white/90 shadow-[0_8px_30px_rgba(30,58,138,0.10)] backdrop-blur ${className}`}>
+    <div className={`pointer-events-auto rounded-xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(16,24,40,0.06)] ${className}`}>
       {children}
     </div>
   );

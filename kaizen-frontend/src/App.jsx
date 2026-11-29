@@ -90,7 +90,7 @@ export default function App() {
         );
       case "Em Manutenção":
         return (
-          <span className="bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+          <span className="bg-marca-50 text-marca-600 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1">
             <svg
               className="w-3 h-3"
               viewBox="0 0 24 24"
@@ -164,7 +164,7 @@ export default function App() {
           <div className="p-6 md:p-8 max-w-7xl mx-auto animate-fade-in">
             <button
               onClick={() => setEquipamentoSelecionado(null)}
-              className="flex items-center text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors mb-6"
+              className="flex items-center text-sm font-semibold text-slate-500 hover:text-marca-600 transition-colors mb-6"
             >
               <svg
                 className="w-4 h-4 mr-1"
@@ -183,7 +183,7 @@ export default function App() {
 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <div className="w-14 h-14 rounded-xl bg-marca-100 text-marca-600 flex items-center justify-center">
                   <svg
                     className="w-7 h-7"
                     viewBox="0 0 24 24"
@@ -195,7 +195,7 @@ export default function App() {
                   </svg>
                 </div>
                 <div>
-                  <h1 className="text-2xl font-extrabold text-slate-900">
+                  <h1 className="text-2xl font-semibold text-slate-900">
                     {eq.nome || eq.tag}
                   </h1>
                   <p className="text-sm text-slate-500">
@@ -207,7 +207,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 mb-2">
                   Horas de Uso
                 </p>
@@ -215,7 +215,7 @@ export default function App() {
                   {eq.horasUso || 0}h
                 </p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 mb-2">
                   Falhas
                 </p>
@@ -223,7 +223,7 @@ export default function App() {
                   {eq.falhas || 0}
                 </p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 mb-2">
                   Disponibilidade
                 </p>
@@ -231,7 +231,7 @@ export default function App() {
                   {eq.disponibilidade || "100"}%
                 </p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 mb-2">
                   Manutenções
                 </p>
@@ -242,7 +242,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-              <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-bold text-slate-800 mb-6">
                   Histórico de Falhas
                 </h3>
@@ -287,7 +287,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
                 <h3 className="text-sm font-bold text-slate-800 mb-6">
                   Informações Técnicas
                 </h3>
@@ -312,7 +312,7 @@ export default function App() {
                   </li>
                   <li className="flex justify-between">
                     <span className="text-slate-500">Preventiva (Dias)</span>
-                    <span className="font-semibold text-blue-600">
+                    <span className="font-semibold text-marca-600">
                       Em {eq.diasProximaPreventiva} dias
                     </span>
                   </li>
@@ -336,7 +336,7 @@ export default function App() {
         <div className="p-6 md:p-8 max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
-              <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
                 Equipamentos
               </h1>
               <p className="text-sm text-slate-500 font-medium">
@@ -345,14 +345,14 @@ export default function App() {
             </div>
             <button
               onClick={() => setMostrarFormulario(!mostrarFormulario)}
-              className="w-full md:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
+              className="w-full md:w-auto bg-marca-600 hover:bg-marca-700 text-white font-bold py-2.5 px-6 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
             >
               {mostrarFormulario ? "✕ Cancelar" : "+ Novo Equipamento"}
             </button>
           </div>
 
           {/* Barra de Busca e Filtro */}
-          <div className="flex flex-col md:flex-row gap-4 mb-8 bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
+          <div className="flex flex-col md:flex-row gap-4 mb-8 bg-white p-2 rounded-xl shadow-sm border border-slate-100">
             <div className="relative flex-1">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg
@@ -406,7 +406,7 @@ export default function App() {
 
           {/* Formulário ... */}
           {mostrarFormulario && (
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-8 animate-fade-in">
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 mb-8 animate-fade-in">
               <h3 className="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-50">
                 Cadastrar Novo Equipamento
               </h3>
@@ -422,7 +422,7 @@ export default function App() {
                       onChange={(e) => setLocal(e.target.value)}
                       required
                       placeholder="Ex: RECEBIMENTO 1"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                   <div>
@@ -435,7 +435,7 @@ export default function App() {
                       onChange={(e) => setLocalInstalacao(e.target.value)}
                       required
                       placeholder="Ex: 1000-1118-10-05"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                   <div>
@@ -448,7 +448,7 @@ export default function App() {
                       onChange={(e) => setTag(e.target.value)}
                       required
                       placeholder="Ex: TC-1"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                 </div>
@@ -464,7 +464,7 @@ export default function App() {
                       onChange={(e) => setNome(e.target.value)}
                       required
                       placeholder="Ex: Bomba"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                   <div className="md:col-span-2">
@@ -477,7 +477,7 @@ export default function App() {
                       onChange={(e) => setCriticidade(e.target.value)}
                       required
                       placeholder="Ex: B"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                   <div className="md:col-span-2">
@@ -490,7 +490,7 @@ export default function App() {
                       onChange={(e) => setPlano(e.target.value)}
                       required
                       placeholder="Ex: PREV-MEC"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                   <div className="md:col-span-2">
@@ -503,7 +503,7 @@ export default function App() {
                       onChange={(e) => setDias(e.target.value)}
                       required
                       placeholder="Ex: 30"
-                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-slate-50 text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500"
                     />
                   </div>
                 </div>
@@ -511,7 +511,7 @@ export default function App() {
                 <div className="flex justify-end pt-2">
                   <button
                     type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-8 rounded-lg shadow-sm transition-all"
+                    className="bg-marca-600 hover:bg-marca-700 text-white font-medium py-2.5 px-8 rounded-lg shadow-sm transition-all"
                   >
                     Salvar
                   </button>
@@ -531,10 +531,10 @@ export default function App() {
                 <div
                   key={eq.id}
                   onClick={() => setEquipamentoSelecionado(eq)}
-                  className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer flex flex-col"
+                  className="bg-white rounded-xl border border-slate-100 p-6 shadow-sm hover:-translate-y-1 transition-all cursor-pointer flex flex-col"
                 >
                   <div className="flex justify-between items-start mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-marca-50 text-marca-600 flex items-center justify-center">
                       <svg
                         className="w-5 h-5"
                         viewBox="0 0 24 24"
@@ -549,7 +549,7 @@ export default function App() {
                   </div>
 
                   <div className="mb-6">
-                    <h3 className="text-lg font-extrabold text-slate-800 truncate">
+                    <h3 className="text-lg font-semibold text-slate-800 truncate">
                       {eq.nome || eq.tag}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1 truncate">
@@ -622,7 +622,7 @@ export default function App() {
                         <li key={numPagina}>
                           <button
                             onClick={() => irParaPagina(numPagina)}
-                            className={`flex items-center justify-center px-4 h-10 leading-tight transition-colors ${paginaAtual === numPagina ? "z-10 text-orange-600 border border-orange-300 bg-orange-50 font-bold" : "text-slate-500 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-700"}`}
+                            className={`flex items-center justify-center px-4 h-10 leading-tight transition-colors ${paginaAtual === numPagina ? "z-10 text-marca-700 border border-marca-300 bg-marca-50 font-bold" : "text-slate-500 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-700"}`}
                           >
                             {numPagina}
                           </button>

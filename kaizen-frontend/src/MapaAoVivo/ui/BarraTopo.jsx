@@ -7,7 +7,7 @@ import {
   PlayIcon,
 } from "@heroicons/react/24/outline";
 import { useMemo, useState } from "react";
-import { MAQUINAS, PLANTA } from "../dados/planta";
+import { MAQUINAS, PLANTA, nomeAndar } from "../dados/planta";
 import { TIPO_OS, hora, horaComSegundos, nomeMaquina } from "../formatos";
 import { Avatar, Cartao } from "./Comuns";
 
@@ -18,7 +18,7 @@ const COR_EVENTO = {
   despacho: "bg-indigo-500",
   alerta: "bg-red-500",
   conclusao: "bg-green-500",
-  os: "bg-blue-500",
+  os: "bg-marca-500",
   bateria: "bg-amber-500",
 };
 
@@ -43,7 +43,7 @@ function Busca({ snap, onSelecionar }) {
       tipo: "maquina",
       id: m.id,
       titulo: `${nomeMaquina(m)} ${m.tag}`,
-      sub: m.setor,
+      sub: `${m.setor} · ${nomeAndar(m.andar)}`,
     }));
     const ordens = snap.ordens
       .filter((o) => o.etapa !== "CONCLUIDA" && normalizar(o.numero).includes(q))
@@ -79,12 +79,12 @@ function Busca({ snap, onSelecionar }) {
                 setTexto("");
                 setAberta(false);
               }}
-              className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-blue-50"
+              className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-marca-50"
             >
               {r.tipo === "tecnico" ? (
                 <Avatar nome={r.titulo} cor={r.cor} tamanho="h-7 w-7 text-[10px]" />
               ) : (
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-[10px] font-bold text-blue-700">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-marca-100 text-[10px] font-bold text-marca-700">
                   EQ
                 </span>
               )}
@@ -156,7 +156,7 @@ export default function BarraTopo({ snap, onSelecionar, onVelocidade, onPausa })
 
       <div className="flex items-center gap-2">
         <Cartao className="hidden items-center gap-2 px-3 py-2 lg:flex">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-marca-600 text-white">
             <BuildingOffice2Icon className="h-4 w-4" />
           </span>
           <span className="leading-tight">
@@ -182,7 +182,7 @@ export default function BarraTopo({ snap, onSelecionar, onVelocidade, onPausa })
               type="button"
               onClick={() => onVelocidade(v)}
               className={`h-8 rounded-lg px-2 text-xs font-bold tabular-nums ${
-                snap.velocidade === v ? "bg-blue-600 text-white" : "text-slate-500 hover:bg-slate-100"
+                snap.velocidade === v ? "bg-marca-600 text-white" : "text-slate-500 hover:bg-slate-100"
               }`}
               title="Velocidade da simulação"
             >

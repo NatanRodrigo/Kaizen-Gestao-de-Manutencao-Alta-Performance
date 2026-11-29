@@ -1,6 +1,7 @@
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { memo, useRef, useState } from "react";
+import { ESPACAMENTO_ANDARES } from "../dados/planta";
 import { ETAPA_OS, TIPO_OS, nomeMaquina } from "../formatos";
 import ModeloMaquina from "./ModelosMaquinas";
 
@@ -49,7 +50,7 @@ function AnelStatus({ raio, cor, pulsando }) {
   );
 }
 
-function Maquina({ maquina, os, selecionada, onSelecionar }) {
+function Maquina({ maquina, os, selecionada, onSelecionar, visivel = true }) {
   const [sobre, setSobre] = useState(false);
   const raio = Math.max(maquina.largura, maquina.profundidade) / 2 + 0.9;
   const corOs = os ? TIPO_OS[os.tipo].cor : null;
@@ -57,13 +58,16 @@ function Maquina({ maquina, os, selecionada, onSelecionar }) {
 
   return (
     <group
-      position={[maquina.x, 0, maquina.z]}
+      position={[maquina.x, maquina.andar * ESPACAMENTO_ANDARES, maquina.z]}
+      visible={visivel}
       onClick={(e) => {
+        if (!visivel) return;
         e.stopPropagation();
         onSelecionar({ tipo: "maquina", id: maquina.id });
       }}
       onPointerOver={(e) => {
         e.stopPropagation();
+        if (!visivel) return;
         setSobre(true);
         document.body.style.cursor = "pointer";
       }}
@@ -79,15 +83,15 @@ function Maquina({ maquina, os, selecionada, onSelecionar }) {
       {selecionada && (
         <mesh position={[0, 0.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[raio + 0.15, raio + 0.55, 48]} />
-          <meshBasicMaterial color="#2563eb" toneMapped={false} />
+          <meshBasicMaterial color="#1D4ED8" toneMapped={false} />
         </mesh>
       )}
 
-      {(sobre || selecionada) && (
+      {visivel && (sobre || selecionada) && (
         <Html position={[0, maquina.altura + (aguardando ? 4 : 1.2), 0]} center zIndexRange={[15, 0]} pointerEvents="none">
-          <div className="pointer-events-none whitespace-nowrap rounded-xl border border-slate-200 bg-white/95 px-3 py-1.5 text-xs shadow-lg">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-sm">
             <div className="font-bold text-slate-800">
-              {nomeMaquina(maquina)} <span className="font-semibold text-blue-600">{maquina.tag}</span>
+              {nomeMaquina(maquina)} <span className="font-semibold text-marca-600">{maquina.tag}</span>
             </div>
             {os && (
               <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">

@@ -217,22 +217,22 @@ export default function GerarOrdemServico() {
 
   return (
     <div className="p-6 md:p-8 max-w-5xl mx-auto w-full animate-fade-in print:p-0 print:m-0">
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 print:border-none print:shadow-none print:p-0">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 print:border-none print:shadow-none print:p-0">
         <div className="text-center mb-10 print:mb-6 border-b border-slate-200 pb-6 print:pb-4">
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl font-semibold text-slate-900 tracking-tight">
             KAIZEN
           </h1>
           <p className="text-sm font-semibold text-slate-500 uppercase tracking-widest mt-1 mb-4">
             Gestão de Manutenção
           </p>
-          <h2 className="text-2xl font-bold text-blue-600">ORDEM DE SERVIÇO</h2>
+          <h2 className="text-2xl font-bold text-marca-600">ORDEM DE SERVIÇO</h2>
         </div>
 
         <form className="space-y-8 print:space-y-4">
           {/* Sessão 1: Equipamento com Autocomplete */}
           <div className="bg-slate-50 p-6 rounded-xl border border-slate-100 print:bg-white print:border-none print:p-0">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-blue-500 rounded-full print:hidden"></span>
+              <span className="w-1.5 h-6 bg-marca-500 rounded-full print:hidden"></span>
               1. Identificação do Equipamento
             </h3>
 
@@ -248,7 +248,7 @@ export default function GerarOrdemServico() {
                   value={formData.equipamento}
                   onChange={handleBuscaEquipamento}
                   autoComplete="off"
-                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                   placeholder="Digite nome ou TAG..."
                 />
 
@@ -259,7 +259,7 @@ export default function GerarOrdemServico() {
                       <li
                         key={eq.id}
                         onClick={() => selecionarEquipamento(eq)}
-                        className="px-4 py-3 hover:bg-blue-50 cursor-pointer border-b border-slate-50 last:border-none transition-colors"
+                        className="px-4 py-3 hover:bg-marca-50 cursor-pointer border-b border-slate-50 last:border-none transition-colors"
                       >
                         <div className="font-bold text-slate-800 text-sm">
                           {eq.tag}
@@ -312,7 +312,7 @@ export default function GerarOrdemServico() {
           {/* O RESTO DO FORMULÁRIO CONTINUA IGUAL... */}
           <div className="bg-slate-50 p-6 rounded-xl border border-slate-100 print:bg-white print:border-none print:p-0">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-blue-500 rounded-full print:hidden"></span>
+              <span className="w-1.5 h-6 bg-marca-500 rounded-full print:hidden"></span>
               2. Detalhes da Solicitação
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
@@ -324,7 +324,7 @@ export default function GerarOrdemServico() {
                   name="tipoManutencao"
                   value={formData.tipoManutencao}
                   onChange={handleChange}
-                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all print:appearance-none print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all print:appearance-none print:border-b print:border-slate-300 print:rounded-none print:px-0"
                 >
                   <option value="">Selecione...</option>
                   <option value="PREVENTIVA">Preventiva</option>
@@ -341,7 +341,7 @@ export default function GerarOrdemServico() {
                   name="solicitante"
                   value={formData.solicitante}
                   onChange={handleChange}
-                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                   placeholder="Nome do solicitante"
                 />
               </div>
@@ -354,7 +354,7 @@ export default function GerarOrdemServico() {
                   name="dataAbertura"
                   value={formData.dataAbertura}
                   onChange={handleChange}
-                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                  className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                 />
               </div>
             </div>
@@ -366,7 +366,7 @@ export default function GerarOrdemServico() {
                 name="descricao"
                 value={formData.descricao}
                 onChange={handleChange}
-                className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                 placeholder="Descreva o que precisa ser feito..."
               />
             </div>
@@ -374,7 +374,7 @@ export default function GerarOrdemServico() {
 
           <div className="bg-slate-50 p-6 rounded-xl border border-slate-100 print:bg-white print:border-none print:p-0">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-blue-500 rounded-full print:hidden"></span>
+              <span className="w-1.5 h-6 bg-marca-500 rounded-full print:hidden"></span>
               3. Relatório Técnico
             </h3>
             <textarea
@@ -382,14 +382,14 @@ export default function GerarOrdemServico() {
               value={formData.relatorio}
               onChange={handleChange}
               rows="4"
-              className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none print:border print:border-slate-300"
+              className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-marca-500/20 focus:border-marca-500 transition-all resize-none print:border print:border-slate-300"
               placeholder="Descreva em detalhes o serviço realizado, causas raiz e soluções aplicadas..."
             ></textarea>
           </div>
 
           <div className="bg-slate-50 p-6 rounded-xl border border-slate-100 print:bg-white print:border-none print:p-0">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-blue-500 rounded-full print:hidden"></span>
+              <span className="w-1.5 h-6 bg-marca-500 rounded-full print:hidden"></span>
               4. Materiais e Peças Utilizados
             </h3>
 
@@ -430,7 +430,7 @@ export default function GerarOrdemServico() {
                           updatePeca(index, "descricao", e.target.value)
                         }
                         autoComplete="off"
-                        className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                        className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                         placeholder="Digite o nome ou código..."
                       />
 
@@ -441,7 +441,7 @@ export default function GerarOrdemServico() {
                             <li
                               key={pBanco.id}
                               onClick={() => selecionarPecaBanco(index, pBanco)}
-                              className="px-4 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-50 last:border-none"
+                              className="px-4 py-2 hover:bg-marca-50 cursor-pointer border-b border-slate-50 last:border-none"
                             >
                               <div className="font-bold text-slate-800 text-sm">
                                 {pBanco.nomePeca}
@@ -464,7 +464,7 @@ export default function GerarOrdemServico() {
                         onChange={(e) =>
                           updatePeca(index, "qtd", e.target.value)
                         }
-                        className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                        className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2 focus:outline-none focus:border-marca-500 transition-all print:border-b print:border-slate-300 print:rounded-none print:px-0"
                       />
                     </div>
                     <div className="col-span-2">
@@ -506,7 +506,7 @@ export default function GerarOrdemServico() {
             <button
               type="button"
               onClick={addPeca}
-              className="mt-4 text-sm text-blue-600 font-bold hover:text-blue-700 transition-colors flex items-center gap-1.5 print:hidden"
+              className="mt-4 text-sm text-marca-600 font-bold hover:text-marca-700 transition-colors flex items-center gap-1.5 print:hidden"
             >
               <svg
                 className="h-4 w-4"
@@ -527,7 +527,7 @@ export default function GerarOrdemServico() {
 
           <div className="bg-slate-50 p-6 rounded-xl border border-slate-100 print:bg-white print:border-none print:p-0">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-blue-500 rounded-full print:hidden"></span>
+              <span className="w-1.5 h-6 bg-marca-500 rounded-full print:hidden"></span>
               5. Finalização e Assinaturas
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -541,7 +541,7 @@ export default function GerarOrdemServico() {
                     name="dataInicio"
                     value={formData.dataInicio}
                     onChange={handleChange}
-                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
                   />
                 </div>
                 <div>
@@ -552,7 +552,7 @@ export default function GerarOrdemServico() {
                     name="assinaturaTecnico"
                     value={formData.assinaturaTecnico}
                     onChange={handleChange}
-                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
                     placeholder="Nome completo"
                   />
                 </div>
@@ -567,7 +567,7 @@ export default function GerarOrdemServico() {
                     name="dataFim"
                     value={formData.dataFim}
                     onChange={handleChange}
-                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
                   />
                 </div>
                 <div>
@@ -578,7 +578,7 @@ export default function GerarOrdemServico() {
                     name="assinaturaSupervisor"
                     value={formData.assinaturaSupervisor}
                     onChange={handleChange}
-                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
+                    className="w-full bg-white text-slate-700 text-sm border border-slate-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-marca-500 print:border-b print:border-slate-300 print:rounded-none print:px-0"
                     placeholder="Nome completo"
                   />
                 </div>
@@ -610,7 +610,7 @@ export default function GerarOrdemServico() {
             <button
               onClick={handleSalvarEImprimir}
               disabled={salvando}
-              className={`font-bold py-2.5 px-8 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 ${salvando ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"} text-white`}
+              className={`font-bold py-2.5 px-8 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 ${salvando ? "bg-marca-400 cursor-not-allowed" : "bg-marca-600 hover:bg-marca-700"} text-white`}
             >
               <svg
                 className="w-5 h-5"

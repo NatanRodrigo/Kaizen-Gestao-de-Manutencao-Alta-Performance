@@ -1,5 +1,5 @@
 import { SignalIcon, ViewfinderCircleIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { ZONA_POR_ID } from "../dados/planta";
+import { ZONA_POR_ID, nomeAndar } from "../dados/planta";
 import {
   CRITICIDADE,
   ETAPA_OS,
@@ -35,7 +35,7 @@ function Cabecalho({ sobretitulo, titulo, avatar, onFechar, acoes }) {
     <div className="flex items-start gap-3">
       {avatar}
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-blue-600">{sobretitulo}</div>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-marca-600">{sobretitulo}</div>
         <div className="text-[17px] font-bold leading-tight text-slate-900">{titulo}</div>
       </div>
       {acoes}
@@ -53,7 +53,7 @@ function Cabecalho({ sobretitulo, titulo, avatar, onFechar, acoes }) {
 
 function PainelTecnico({ tecnico, os, maquina, relogio, seguindo, onSeguir, onFechar }) {
   const situacao = SITUACAO_TECNICO[tecnico.situacao];
-  const zonaAtual = tecnico.zonaId ? ZONA_POR_ID[tecnico.zonaId]?.nome : "Corredor";
+  const zonaAtual = tecnico.emEscada ? "Escada" : tecnico.zonaId ? ZONA_POR_ID[tecnico.zonaId]?.nome : "Corredor";
   const local = maquina ? `${situacao.rotulo} · ${maquina.tag}` : situacao.rotulo;
 
   return (
@@ -69,7 +69,7 @@ function PainelTecnico({ tecnico, os, maquina, relogio, seguindo, onSeguir, onFe
             onClick={onSeguir}
             title="Câmera acompanha o técnico"
             className={`flex h-7 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold ${
-              seguindo ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 text-slate-600 hover:bg-slate-50"
+              seguindo ? "border-marca-600 bg-marca-600 text-white" : "border-slate-200 text-slate-600 hover:bg-slate-50"
             }`}
           >
             <ViewfinderCircleIcon className="h-4 w-4" />
@@ -85,6 +85,7 @@ function PainelTecnico({ tecnico, os, maquina, relogio, seguindo, onSeguir, onFe
       <div className="mt-2">
         <Bateria valor={tecnico.bateria} />
       </div>
+      <Linha rotulo="Andar">{tecnico.emEscada ? "Na escada" : nomeAndar(tecnico.andarAtual)}</Linha>
       <Linha rotulo="Ordem de serviço">{os ? `#${os.numero}` : "—"}</Linha>
       <Linha rotulo="Tipo">
         {os ? <span style={{ color: TIPO_OS[os.tipo].cor }}>{TIPO_OS[os.tipo].rotulo}</span> : "—"}
@@ -113,10 +114,10 @@ function PainelMaquina({ maquina, os, tecnico, concluidasHoje, onFechar, onSelec
   return (
     <>
       <Cabecalho
-        sobretitulo={`Máquina · ${zona?.nome ?? maquina.setor}`}
+        sobretitulo={`${nomeAndar(maquina.andar)} · ${zona?.nome ?? maquina.setor}`}
         titulo={`${nomeMaquina(maquina)}`}
         avatar={
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xs font-bold text-white">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-marca-600 text-xs font-bold text-white">
             {maquina.tag.slice(0, 6)}
           </span>
         }
@@ -146,7 +147,7 @@ function PainelMaquina({ maquina, os, tecnico, concluidasHoje, onFechar, onSelec
           {tecnico ? (
             <button
               type="button"
-              className="text-blue-600 hover:underline"
+              className="text-marca-600 hover:underline"
               onClick={() => onSelecionar({ tipo: "tecnico", id: tecnico.id }, { voar: true })}
             >
               {tecnico.nome}

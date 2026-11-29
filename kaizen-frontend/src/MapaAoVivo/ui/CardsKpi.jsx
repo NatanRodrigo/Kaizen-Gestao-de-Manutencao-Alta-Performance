@@ -5,12 +5,12 @@ function Kpi({ icone, rotulo, valor, detalhe }) {
   const Icone = icone;
   return (
     <Cartao className="flex min-w-[170px] items-center gap-3 px-3.5 py-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-marca-50 text-marca-600">
         <Icone className="h-5 w-5" />
       </span>
       <span className="leading-tight">
         <span className="block text-[12px] font-medium text-slate-500">{rotulo}</span>
-        <span className="block text-xl font-bold tabular-nums text-slate-900">{valor}</span>
+        <span className="block text-xl font-semibold tabular-nums tracking-tight text-slate-900">{valor}</span>
         {detalhe && <span className="block text-[11px] text-slate-400">{detalhe}</span>}
       </span>
     </Cartao>

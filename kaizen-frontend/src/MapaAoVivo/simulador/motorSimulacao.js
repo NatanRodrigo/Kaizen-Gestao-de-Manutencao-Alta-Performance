@@ -6,7 +6,15 @@
 // e envia o mesmo "estado" por WebSocket. A interface e a cena 3D não precisam mudar:
 // elas só leem `estado` (posições a cada quadro) e `instantaneo()` (painéis).
 
-import { MAQUINAS, MAQUINA_POR_ID, VAGAS_OFICINA, calcularRota, zonaNoPonto } from "../dados/planta";
+import {
+  DESNIVEL_ANDAR_M,
+  MAQUINAS,
+  MAQUINA_POR_ID,
+  VAGAS_OFICINA,
+  calcularRota,
+  nomeAndar,
+  zonaNoPonto,
+} from "../dados/planta";
 import { TECNICOS } from "../dados/tecnicos";
 
 export const ETAPAS_OS = ["ABERTA", "DESLOCAMENTO", "NO_LOCAL", "EXECUCAO", "CONCLUIDA"];
@@ -68,8 +76,13 @@ function mulberry32(semente) {
   };
 }
 
+// "ELEVADOR DE CANECAS EL-104" já traz a TAG no nome; não repete
+const nomeComTag = (m) => (m.nome.includes(m.tag) ? m.nome : `${m.nome} ${m.tag}`);
 const media = (lista) => (lista.length ? lista.reduce((s, v) => s + v, 0) / lista.length : 0);
-const distancia = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+const distanciaPlana = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+const mesmoAndar = (a, b) => Math.abs((a.andar ?? 0) - (b.andar ?? 0)) < 0.01;
+// para escolher quem está "mais perto": trocar de andar pesa como 25 m de caminhada
+const distanciaDespacho = (a, b) => distanciaPlana(a, b) + Math.abs((a.andar ?? 0) - (b.andar ?? 0)) * 25;
 
 export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
   const rnd = mulberry32(semente);
@@ -84,6 +97,8 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       ...t,
       x: VAGAS_OFICINA[i].x,
       z: VAGAS_OFICINA[i].z,
+      andar: VAGAS_OFICINA[i].andar,
+      ultimoAndar: VAGAS_OFICINA[i].andar,
       rumo: Math.PI,
       caminho: [],
       andando: false,
@@ -158,7 +173,7 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
     os.tempos.NO_LOCAL = estado.relogio;
     os.inicioExecucaoEm = estado.relogio + entre(2, 6) * MIN; // bloqueio/LOTO e preparação
     estado.indicadores.deslocamentoAmostras.push((estado.relogio - os.tempos.DESLOCAMENTO) / MIN);
-    registrar("geofence", `${tecnico.nome} chegou em ${maquina.nome} ${maquina.tag}`, {
+    registrar("geofence", `${tecnico.nome} chegou em ${nomeComTag(maquina)} (${nomeAndar(maquina.andar)})`, {
       osId: os.id,
       tecnicoId: tecnico.id,
     });
@@ -204,7 +219,7 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       const maquina = MAQUINAS.find((_, i) => (sorteio -= pesos[i]) <= 0) ?? MAQUINAS[0];
       const especialidade = rnd() < 0.6 ? "MEC" : "ELE";
       const os = criarOs({ maquina, tipo: "CORRETIVA", especialidade });
-      registrar("alerta", `Corretiva aberta: ${maquina.nome} ${maquina.tag}`, { osId: os.id });
+      registrar("alerta", `Corretiva aberta: ${nomeComTag(maquina)}`, { osId: os.id });
     } else {
       const maquina = escolher(MAQUINAS);
       const plano = escolher(maquina.planos ?? [{ plano: "PREV-MEC" }]).plano;
@@ -226,12 +241,13 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       if (!livres.length) continue;
       // envia quem está mais perto (dado que só o rastreamento oferece)
       const maisPerto = livres.reduce((melhor, t) =>
-        distancia(t, maquina.atendimento) < distancia(melhor, maquina.atendimento) ? t : melhor,
+        distanciaDespacho(t, maquina.atendimento) < distanciaDespacho(melhor, maquina.atendimento) ? t : melhor,
       );
       atribuir(os, maisPerto);
     }
   }
 
+  // Anda pelo caminho; trechos verticais (escada/elevador) contam DESNIVEL_ANDAR_M por andar
   function mover(tecnico, metros) {
     tecnico.andando = false;
     let restante = metros;
@@ -239,19 +255,22 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       const alvo = tecnico.caminho[0];
       const dx = alvo.x - tecnico.x;
       const dz = alvo.z - tecnico.z;
-      const d = Math.hypot(dx, dz);
-      if (d > 0.001) {
-        tecnico.rumo = Math.atan2(dx, dz);
-        tecnico.andando = true;
-      }
+      const da = alvo.andar - tecnico.andar;
+      const dPlano = Math.hypot(dx, dz);
+      const d = Math.hypot(dPlano, da * DESNIVEL_ANDAR_M);
+      if (dPlano > 0.001) tecnico.rumo = Math.atan2(dx, dz);
+      if (d > 0.001) tecnico.andando = true;
       if (d <= restante) {
         tecnico.x = alvo.x;
         tecnico.z = alvo.z;
+        tecnico.andar = alvo.andar;
         restante -= d;
         tecnico.caminho.shift();
       } else {
-        tecnico.x += (dx / d) * restante;
-        tecnico.z += (dz / d) * restante;
+        const f = restante / d;
+        tecnico.x += dx * f;
+        tecnico.z += dz * f;
+        tecnico.andar += da * f;
         restante = 0;
       }
     }
@@ -274,6 +293,8 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       const maquina = MAQUINA_POR_ID[os.maquinaId];
       tecnico.x = maquina.atendimento.x;
       tecnico.z = maquina.atendimento.z;
+      tecnico.andar = maquina.andar;
+      tecnico.ultimoAndar = maquina.andar;
       tecnico.situacao = emExecucao ? "EXECUCAO" : "NO_LOCAL";
       tecnico.osId = os.id;
       tecnico.chegadaEm = agoraSim - minutosNoLocal * MIN;
@@ -369,6 +390,12 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
     for (const t of estado.tecnicos) {
       mover(t, metros);
       t.ultimoSinal = estado.relogio - rnd() * 2000;
+      if (Number.isInteger(t.andar) && t.andar !== t.ultimoAndar) {
+        registrar("andar", `${t.nome} ${t.andar > t.ultimoAndar ? "subiu" : "desceu"} para o ${nomeAndar(t.andar)}`, {
+          tecnicoId: t.id,
+        });
+        t.ultimoAndar = t.andar;
+      }
 
       const bateriaAntes = t.bateria;
       t.bateria = Math.max(4, t.bateria - dtSim / (9 * MIN));
@@ -380,7 +407,9 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
       switch (t.situacao) {
         case "DESLOCAMENTO": {
           const maquina = MAQUINA_POR_ID[os.maquinaId];
-          if (distancia(t, maquina.atendimento) <= RAIO_GEOFENCE) chegarNoLocal(t, os);
+          if (mesmoAndar(t, maquina.atendimento) && distanciaPlana(t, maquina.atendimento) <= RAIO_GEOFENCE) {
+            chegarNoLocal(t, os);
+          }
           break;
         }
         case "NO_LOCAL":
@@ -440,7 +469,9 @@ export function criarMotor({ semente = 7, agora = Date.now() } = {}) {
         ...t,
         caminho: undefined,
         destino: t.caminho.length ? t.caminho[t.caminho.length - 1] : null,
-        zonaId: zonaNoPonto(t.x, t.z)?.id ?? null,
+        zonaId: zonaNoPonto(t.x, t.z, t.andar)?.id ?? null,
+        andarAtual: Math.round(t.andar),
+        emEscada: !Number.isInteger(t.andar),
       })),
       ordens: estado.ordens.map((o) => ({ ...o, tempos: { ...o.tempos } })),
       eventos: estado.eventos.slice(),

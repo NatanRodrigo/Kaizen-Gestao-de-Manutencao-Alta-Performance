@@ -8,6 +8,7 @@ import CardsKpi from "./ui/CardsKpi";
 import ControlesCamera from "./ui/ControlesCamera";
 import ListaAbas from "./ui/ListaAbas";
 import PainelDetalhes from "./ui/PainelDetalhes";
+import SeletorAndar from "./ui/SeletorAndar";
 import StepperOS from "./ui/StepperOS";
 
 const INICIO_HOJE = () => {
@@ -21,6 +22,15 @@ export default function MapaAoVivo() {
   const cenaRef = useRef();
   const [selecao, setSelecao] = useState({ tipo: "tecnico", id: 1 });
   const [seguirId, setSeguirId] = useState(null);
+  // "todos" = prédio inteiro; 0, 1, 2 = um andar
+  const [modo, setModo] = useState("todos");
+  const modoRef = useRef("todos");
+  const vooPendente = useRef(null);
+
+  const mudarModo = useCallback((novo) => {
+    modoRef.current = novo;
+    setModo(novo);
+  }, []);
 
   const onSelecionar = useCallback(
     (nova, { voar = false } = {}) => {
@@ -29,9 +39,18 @@ export default function MapaAoVivo() {
       let ponto = null;
       if (nova.tipo === "tecnico") ponto = motor.estado.tecnicos.find((t) => t.id === nova.id);
       if (nova.tipo === "maquina") ponto = MAQUINA_POR_ID[nova.id];
-      if (ponto) cenaRef.current?.voarPara(ponto.x, ponto.z, voar ? 13 : 0);
+      if (!ponto) return;
+      const andar = Math.round(ponto.andar ?? 0);
+      const zoom = voar ? 13 : 0;
+      // se o item está em outro andar, troca o andar mostrado e voa depois do reenquadramento
+      if (modoRef.current !== "todos" && modoRef.current !== andar) {
+        vooPendente.current = { x: ponto.x, z: ponto.z, andar, zoom };
+        mudarModo(andar);
+        return;
+      }
+      cenaRef.current?.voarPara(ponto.x, ponto.z, andar, zoom);
     },
-    [motor],
+    [motor, mudarModo],
   );
 
   const acaoCamera = useCallback((acao) => {
@@ -75,7 +94,7 @@ export default function MapaAoVivo() {
     : 0;
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-gradient-to-b from-[#eef2fa] via-[#e6ecf6] to-[#d9e2f1] font-[Poppins]">
+    <div className="relative h-full w-full overflow-hidden bg-fundo">
       <Canvas
         shadows
         orthographic
@@ -92,12 +111,16 @@ export default function MapaAoVivo() {
             selecao={selecao}
             seguirId={seguirId}
             onSelecionar={onSelecionar}
+            modo={modo}
+            vooPendente={vooPendente}
+            onTrocarAndar={mudarModo}
           />
         </Suspense>
       </Canvas>
 
       <BarraTopo snap={snap} onSelecionar={onSelecionar} onVelocidade={setVelocidade} onPausa={alternarPausa} />
       <CardsKpi indicadores={snap.indicadores} />
+      <SeletorAndar snap={snap} modo={modo} onModo={mudarModo} />
       <ControlesCamera onAcao={acaoCamera} painelAberto={Boolean(selecao)} />
       <PainelDetalhes
         selecao={selecao}

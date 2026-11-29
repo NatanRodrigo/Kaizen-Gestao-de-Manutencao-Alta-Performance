@@ -5,7 +5,7 @@ import {
   MapPinIcon,
   WrenchIcon,
 } from "@heroicons/react/24/outline";
-import { MAQUINA_POR_ID } from "../dados/planta";
+import { MAQUINA_POR_ID, nomeAndar } from "../dados/planta";
 import { ETAPAS_OS } from "../simulador/motorSimulacao";
 import { ETAPA_OS, TIPO_OS, duracao, hora, nomeMaquina } from "../formatos";
 import { Cartao } from "./Comuns";
@@ -44,12 +44,12 @@ function Conteudo({ os, relogio }) {
     <>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="text-sm font-bold text-slate-800">Acompanhamento da OS</span>
-        <span className="text-sm font-semibold text-blue-600">#{os.numero}</span>
+        <span className="text-sm font-semibold text-marca-600">#{os.numero}</span>
         <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${tipo.cor}1a`, color: tipo.cor }}>
           {tipo.rotulo}
         </span>
         <span className="truncate text-xs text-slate-500">
-          {nomeMaquina(maquina)} {maquina.tag}
+          {nomeMaquina(maquina)} {maquina.tag} · {nomeAndar(maquina.andar)}
         </span>
         {os.etapa !== "CONCLUIDA" && (
           <span className="ml-auto text-xs text-slate-500">
@@ -60,7 +60,7 @@ function Conteudo({ os, relogio }) {
 
       <div className="relative mt-4">
         <div className="absolute left-[10%] right-[10%] top-[17px] h-1 rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-blue-600 transition-all duration-700" style={{ width: `${progresso}%` }} />
+          <div className="h-full rounded-full bg-marca-600 transition-all duration-700" style={{ width: `${progresso}%` }} />
         </div>
         <ol className="relative grid grid-cols-5">
           {ETAPAS_OS.map((etapa, i) => {
@@ -73,9 +73,9 @@ function Conteudo({ os, relogio }) {
                 <span
                   className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${
                     corrente
-                      ? "border-blue-600 bg-blue-600 text-white ring-4 ring-blue-100"
+                      ? "border-marca-600 bg-marca-600 text-white ring-4 ring-marca-100"
                       : feita
-                        ? "border-blue-600 bg-blue-600 text-white"
+                        ? "border-marca-600 bg-marca-600 text-white"
                         : "border-slate-200 bg-white text-slate-400"
                   }`}
                 >
